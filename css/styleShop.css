@@ -63,7 +63,7 @@ body {
 }
 
 .currency-icon {
-    height: 32px;
+    height: 100px;
     width: auto;
 }
 
@@ -83,7 +83,7 @@ body {
 }
 
 /* Image */
-.shop-item img {
+.shop-item > img {
     width: 120px;
     height: 120px;
 
@@ -100,8 +100,23 @@ body {
 }
 
 .item-name,
-.item-type,
-.item-cost {
+.item-type {
     font-size: 1rem;
     color: white;
+}
+
+.item-cost {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    font-size: 1rem;
+    color: white;
+}
+
+.cost-icon {
+    width: auto;
+    height: 18px;
+    object-fit: contain;
 }
