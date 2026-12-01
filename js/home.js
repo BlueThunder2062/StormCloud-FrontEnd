@@ -250,9 +250,9 @@ guessCharacterImage.addEventListener("mouseleave", () => {
 shopImage.addEventListener("click", () => window.location.href = "shop.html");
 
 //makes it so the hover image is displayed when the mouse is hovered over
-guessCharacterImage.addEventListener("mouseenter", () => {
-    guessCharacterImage.src = "images/ShopMouseOn.png";
+shopImage.addEventListener("mouseenter", () => {
+    shopImage.src = "images/ShopMouseOn.png";
 });
-guessCharacterImage.addEventListener("mouseleave", () => {
-    guessCharacterImage.src = "images/ShopMouseOff.png";
+shopImage.addEventListener("mouseleave", () => {
+    shopImage.src = "images/ShopMouseOff.png";
 });
