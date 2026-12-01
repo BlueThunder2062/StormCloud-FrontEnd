@@ -12,6 +12,7 @@ const imgUserIcon = document.getElementById("userIcon")
 const gamesRankingImage = document.getElementById("gamesRanking");
 const gameChallengesImage = document.getElementById("gameChallenges");
 const guessCharacterImage = document.getElementById("guessTheCharacter");
+const shopImage = document.getElementById("shop");
 
 //component that allows the user to input a file
 const fileInput = document.getElementById("fileInput");
@@ -243,4 +244,15 @@ guessCharacterImage.addEventListener("mouseenter", () => {
 });
 guessCharacterImage.addEventListener("mouseleave", () => {
     guessCharacterImage.src = "images/GuessTheCharacterMouseOff.png";
+});
+
+//Takes user to the shop
+shopImage.addEventListener("click", () => window.location.href = "shop.html");
+
+//makes it so the hover image is displayed when the mouse is hovered over
+guessCharacterImage.addEventListener("mouseenter", () => {
+    guessCharacterImage.src = "images/ShopMouseOn.png";
+});
+guessCharacterImage.addEventListener("mouseleave", () => {
+    guessCharacterImage.src = "images/ShopMouseOff.png";
 });
