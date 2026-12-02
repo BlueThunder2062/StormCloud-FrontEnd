@@ -70,6 +70,8 @@ function getAndDisplayHomePageData(){
         txtAnnouncement.textContent = data.announcement;
         txtUsername.textContent = data.username;
 
+        console.log(data.currentBorder);
+
         if (data.currentBorder) {
             profileBorder.src =
                 `images/ShopItems/${currentBorder}`;
@@ -99,7 +101,7 @@ function getAndDisplayHomePageData(){
     .catch(err => {
         
         //console.log(err);
-        window.location.href = "index.html";
+        //window.location.href = "index.html";
 
     });
 
