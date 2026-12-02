@@ -116,6 +116,54 @@ function displayShopItems(){
         </div>
     `;
 
+    shopItem.addEventListener("click", () => {
+
+        if(userHam < cost){
+
+            popupTitle.textContent = "Not Enough Ham";
+
+            popupMessage.textContent =
+                `${name} costs ${cost.toLocaleString()} ham.`;
+
+            popupConfirm.style.display = "none";
+
+            popupCancel.textContent = "OK";
+
+            popupOverlay.style.display = "flex";
+
+            popupCancel.onclick = () => {
+                popupOverlay.style.display = "none";
+            };
+
+        }
+        else{
+
+            popupTitle.textContent = "Purchase Item";
+
+            popupMessage.textContent =
+                `Purchase ${name} for ${cost.toLocaleString()} ham?`;
+
+            popupConfirm.style.display = "inline-block";
+            popupCancel.textContent = "Cancel";
+
+            popupOverlay.style.display = "flex";
+
+            popupConfirm.onclick = async () => {
+
+                popupOverlay.style.display = "none";
+
+                // buy item here
+                console.log("Purchased:", name);
+            };
+
+            popupCancel.onclick = () => {
+                popupOverlay.style.display = "none";
+            };
+
+        }
+
+    });
+
     shopGrid.appendChild(shopItem);
 
 }

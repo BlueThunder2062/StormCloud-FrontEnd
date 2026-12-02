@@ -120,3 +120,41 @@ body {
     height: 18px;
     object-fit: contain;
 }
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+
+    background-color: rgba(0,0,0,0.5);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+.popup-box {
+    background-color: #0da0e6;
+    color: white;
+
+    padding: 25px;
+
+    border-radius: 10px;
+
+    width: 350px;
+    text-align: center;
+}
+
+.popup-buttons {
+    margin-top: 20px;
+
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.popup-buttons button {
+    padding: 10px 20px;
+    cursor: pointer;
+}
