@@ -175,10 +175,12 @@ function displayShopItems(){
                         console.log("Purchase successful");
 
                         // Refresh user's shop data
-                        await getShopData();
+                        //await getShopData();
 
-                        currencyAmount.textContent =
-                            userHam.toLocaleString();
+                        //currencyAmount.textContent =
+                            //userHam.toLocaleString();
+
+                        window.location.reload();
 
                         return true;
 
