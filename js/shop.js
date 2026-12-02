@@ -53,12 +53,14 @@ fetch(backendString + "/checkSession", {
     } else {
         
         //window.location.href = "index.html";
+        console.log("error 1");
 
     }
 })
 .catch(err => {
     
     //window.location.href = "index.html";
+        console.log("error 2");
 
 });
 
