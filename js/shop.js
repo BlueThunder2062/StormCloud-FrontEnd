@@ -9,6 +9,8 @@ const mainScreen = document.getElementById("app-container")
 //hides the screen at the start
 mainScreen.style.visibility = "hidden";
 
+const currencyAmount = document.getElementById("currencyAmount");
+
 let userId;
 
 let userHam;
@@ -33,8 +35,8 @@ fetch(backendString + "/checkSession", {
 
         await getShopData();
 
-        console.log("Ham: " + userHam);
-        console.log("Borders " + userBorders);
+        //to locale string makes numbers look nice (1234 -> 1,234)
+        currencyAmount.textContent = userHam.toLocaleString();
 
     } else {
         
