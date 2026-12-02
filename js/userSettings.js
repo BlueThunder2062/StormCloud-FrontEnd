@@ -98,9 +98,11 @@ function getAndDisplayUserSettingsPageData(){
             const currentBorder = data.currentBorder;
 
             if(currentBorder != null){
-                console.log("|" + data.currentBorder + "|");
+                
                 imgUserBorder.src =
                 `images/ShopItems/${data.currentBorder}`;
+
+                borderSelect.value = currentBorder;
 
             }
 
