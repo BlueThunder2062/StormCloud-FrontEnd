@@ -106,6 +106,33 @@ function getAndDisplayUserSettingsPageData(){
 
             }
 
+            borderSelect.addEventListener("change", async () => {
+
+                const selectedBorder = borderSelect.value;
+
+                try {
+
+                    const response = await fetch("/setCurrentBorder", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        credentials: "include",
+                        body: JSON.stringify({
+                            border: selectedBorder
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    console.log(data);
+
+                } catch (err) {
+                    console.error(err);
+                }
+
+            });
+
         }
         
     })
