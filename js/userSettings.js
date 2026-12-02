@@ -7,6 +7,7 @@ const waitScreen = document.getElementById("waitForConnection")
 const mainScreen = document.getElementById("settings-wrapper")
 const txtUsername = document.getElementById("username-display")
 const imgUserIcon = document.getElementById("userIcon")
+const imgUserBorder = document.getElementById("userBorder");
 const borderSelect = document.getElementById("border-select");
 const titleSelect = document.getElementById("title-select");
 const hiddenSettings = document.getElementById("hiddenSettings");
@@ -72,12 +73,34 @@ function getAndDisplayUserSettingsPageData(){
             imgUserIcon.src = data.profilePic;
 
         }
+
+        const borders = data.borders;
+
+        if(borders != null){
+
+            borders.forEach(border => {
+                const option = document.createElement("option");
+                option.value = border;
+                option.textContent = border;
+                select.appendChild(option);
+            });
+
+            const currentBorder = data.currentBorder;
+
+            if(currentBorder != null){
+
+                imgUserBorder.src =
+                `images/ShopItems/${data.currentBorder}`;
+
+            }
+
+        }
         
     })
     .catch(err => {
         
-        //console.log(err);
-        window.location.href = "index.html";
+        console.log(err);
+        //window.location.href = "index.html";
 
     });
 
