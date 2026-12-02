@@ -11,6 +11,9 @@ mainScreen.style.visibility = "hidden";
 
 let userId;
 
+let userHam;
+let userBorders;
+
 fetch(backendString + "/checkSession", {
     method: "POST",
     credentials: "include"   // ← sends the real session cookie automatically
@@ -28,6 +31,11 @@ fetch(backendString + "/checkSession", {
 
         userId = data.userId;
 
+        await getShopData();
+
+        console.log("Ham: " + userHam);
+        console.log("Borders " + userBorders);
+
     } else {
         
         window.location.href = "index.html";
@@ -39,3 +47,25 @@ fetch(backendString + "/checkSession", {
     window.location.href = "index.html";
 
 });
+
+async function getShopData() {
+    try {
+        const response = await fetch(backendString + "/getShopData", {
+            credentials: "include"
+        });
+
+        const data = await response.json();
+
+        if (!data.success) {
+            console.error("Failed to get shop data.");
+            return null;
+        }
+
+        userHam = data.ham;
+        userBorders = data.borders;
+
+    } catch (error) {
+        console.error(error);
+        return null;
+    }
+}
