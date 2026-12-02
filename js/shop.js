@@ -10,11 +10,18 @@ const mainScreen = document.getElementById("app-container")
 mainScreen.style.visibility = "hidden";
 
 const currencyAmount = document.getElementById("currencyAmount");
+const shopGrid = document.querySelector(".shop-grid");
 
 let userId;
 
 let userHam;
 let userBorders;
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//Cosmetics
+
+let borders = ["Border_25_Christmas Wreath.png", "Border_785121202677_Rich Flex.png"];
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 fetch(backendString + "/checkSession", {
     method: "POST",
@@ -38,6 +45,11 @@ fetch(backendString + "/checkSession", {
         //to locale string makes numbers look nice (1234 -> 1,234)
         currencyAmount.textContent = userHam.toLocaleString();
 
+        //removes all borders the user already has
+        const borders = borders.filter(item => !userBorders.includes(item));
+
+        displayShopItems();
+
     } else {
         
         window.location.href = "index.html";
@@ -49,6 +61,10 @@ fetch(backendString + "/checkSession", {
     window.location.href = "index.html";
 
 });
+
+//Heartbeat that keeps the server awake as long as the user is on the website
+import { startHeartbeat } from "./heartbeat.js";
+startHeartbeat(backendString + "/ping");
 
 async function getShopData() {
     try {
@@ -70,4 +86,38 @@ async function getShopData() {
         console.error(error);
         return null;
     }
+}
+
+function displayShopItems(){
+
+    for (const border of borders) {
+
+    const parts = border.replace(".png", "").split("_");
+
+    const cost = parts[1];
+    const name = parts.slice(2).join(" ");
+
+    const shopItem = document.createElement("div");
+    shopItem.className = "shop-item";
+
+    shopItem.innerHTML = `
+        <img class="shop-image"
+             src="images/ShopItems/${border}"
+             alt="${name}">
+
+        <div class="item-name">${name}</div>
+        <div class="item-type">Border</div>
+
+        <div class="item-cost">
+            <img class="cost-icon"
+                 src="images/GreenHam.png"
+                 alt="Currency">
+            <span>${Number(cost).toLocaleString()}</span>
+        </div>
+    `;
+
+    shopGrid.appendChild(shopItem);
+    
+}
+
 }
