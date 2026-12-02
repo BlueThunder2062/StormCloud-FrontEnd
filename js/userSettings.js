@@ -78,11 +78,21 @@ function getAndDisplayUserSettingsPageData(){
 
         if(borders != null){
 
+            const noBorderOption = document.createElement("option");
+            noBorderOption.value = null;
+            noBorderOption.textContent = "No Border";
+            borderSelect.appendChild(noBorderOption);
+
             borders.forEach(border => {
+
+                const parts = border.replace(".png", "").split("_");
+                const name = parts.slice(2).join(" ");
+
                 const option = document.createElement("option");
                 option.value = border;
-                option.textContent = border;
+                option.textContent = name;
                 borderSelect.appendChild(option);
+                
             });
 
             const currentBorder = data.currentBorder;
