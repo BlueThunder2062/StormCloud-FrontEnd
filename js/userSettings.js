@@ -126,6 +126,8 @@ function getAndDisplayUserSettingsPageData(){
                     const data = await response.json();
 
                     console.log(data);
+                    
+                    location.reload();
 
                 } catch (err) {
                     console.error(err);
@@ -134,12 +136,18 @@ function getAndDisplayUserSettingsPageData(){
             });
 
         }
+        else{
+
+            //if there are no borders the border select isn't visible
+            borderSelect.style.visibility = "hidden";
+
+        }
         
     })
     .catch(err => {
         
-        console.log(err);
-        //window.location.href = "index.html";
+        //console.log(err);
+        window.location.href = "index.html";
 
     });
 
