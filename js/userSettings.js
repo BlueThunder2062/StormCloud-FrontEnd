@@ -112,7 +112,7 @@ function getAndDisplayUserSettingsPageData(){
 
                 try {
 
-                    const response = await fetch("/setCurrentBorder", {
+                    const response = await fetch(backendString + "/setCurrentBorder", {
                         method: "POST",
                         headers: {
                             "Content-Type": "application/json"
