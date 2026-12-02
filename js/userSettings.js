@@ -82,7 +82,7 @@ function getAndDisplayUserSettingsPageData(){
                 const option = document.createElement("option");
                 option.value = border;
                 option.textContent = border;
-                select.appendChild(option);
+                borderSelect.appendChild(option);
             });
 
             const currentBorder = data.currentBorder;
