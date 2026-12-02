@@ -92,13 +92,13 @@ function getAndDisplayUserSettingsPageData(){
                 option.value = border;
                 option.textContent = name;
                 borderSelect.appendChild(option);
-                
+
             });
 
             const currentBorder = data.currentBorder;
 
             if(currentBorder != null){
-
+                console.log("|" + data.currentBorder + "|");
                 imgUserBorder.src =
                 `images/ShopItems/${data.currentBorder}`;
 
