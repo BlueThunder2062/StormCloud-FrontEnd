@@ -46,7 +46,7 @@ fetch(backendString + "/checkSession", {
         currencyAmount.textContent = userHam.toLocaleString();
 
         //removes all borders the user already has
-        const borders = borders.filter(item => !userBorders.includes(item));
+        borders = borders.filter(item => !userBorders.includes(item));
 
         displayShopItems();
 
@@ -60,6 +60,7 @@ fetch(backendString + "/checkSession", {
 .catch(err => {
     
     //window.location.href = "index.html";
+    console.error(err);
         console.log("error 2");
 
 });
