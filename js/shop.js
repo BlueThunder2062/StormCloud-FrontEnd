@@ -163,7 +163,7 @@ function displayShopItems(){
                                 "Content-Type": "application/json"
                             },
                             body: JSON.stringify({
-                                border
+                                borderFileName
                             })
                         }
                     );
