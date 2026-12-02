@@ -97,7 +97,7 @@ function getAndDisplayUserSettingsPageData(){
 
             const currentBorder = data.currentBorder;
 
-            if(currentBorder != null){
+            if(currentBorder != null || currentBorder != "null"){
                 
                 imgUserBorder.src =
                 `images/ShopItems/${data.currentBorder}`;

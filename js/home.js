@@ -70,7 +70,7 @@ function getAndDisplayHomePageData(){
         txtAnnouncement.textContent = data.announcement;
         txtUsername.textContent = data.username;
 
-        if (data.currentBorder) {
+        if (data.currentBorder && data.currentBorder != "null") {
             imgUserBorder.src =
                 `images/ShopItems/${data.currentBorder}`;
         }
