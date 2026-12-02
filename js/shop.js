@@ -117,7 +117,7 @@ function displayShopItems(){
     `;
 
     shopGrid.appendChild(shopItem);
-    
+
 }
 
 }
