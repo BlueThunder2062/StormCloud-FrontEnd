@@ -3,11 +3,12 @@ console.log("home.js loaded");
 const backendString = "https://stormcloud-backend.onrender.com";//"http://localhost:3000";
 
 //components
-const waitScreen = document.getElementById("waitForConnection")
-const mainScreen = document.getElementById("page-wrapper")
-const txtAnnouncement = document.getElementById("announcement-text")
-const txtUsername = document.getElementById("username-display")
-const imgUserIcon = document.getElementById("userIcon")
+const waitScreen = document.getElementById("waitForConnection");
+const mainScreen = document.getElementById("page-wrapper");
+const txtAnnouncement = document.getElementById("announcement-text");
+const txtUsername = document.getElementById("username-display");
+const imgUserIcon = document.getElementById("userIcon");
+const imgUserBorder = document.getElementById("userBorder");
 //const voiceLoungeImage = document.getElementById("voiceLounge");
 const gamesRankingImage = document.getElementById("gamesRanking");
 const gameChallengesImage = document.getElementById("gameChallenges");
@@ -68,6 +69,11 @@ function getAndDisplayHomePageData(){
 
         txtAnnouncement.textContent = data.announcement;
         txtUsername.textContent = data.username;
+
+        if (data.currentBorder) {
+            profileBorder.src =
+                `images/ShopItems/${currentBorder}`;
+        }
 
         /*
         if(data.profilePic != null){
