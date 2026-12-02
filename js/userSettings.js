@@ -136,12 +136,6 @@ function getAndDisplayUserSettingsPageData(){
             });
 
         }
-        else{
-
-            //if there are no borders the border select isn't visible
-            borderSelect.style.visibility = "hidden";
-
-        }
         
     })
     .catch(err => {
