@@ -152,8 +152,54 @@ function displayShopItems(){
 
                 popupOverlay.style.display = "none";
 
-                // buy item here
-                console.log("Purchased:", name);
+                try {
+
+                    const response = await fetch(
+                        backendString + "/purchaseBorder",
+                        {
+                            method: "POST",
+                            credentials: "include",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                border
+                            })
+                        }
+                    );
+
+                    const data = await response.json();
+
+                    if (data.success) {
+
+                        console.log("Purchase successful");
+
+                        // Refresh user's shop data
+                        await getShopData();
+
+                        currencyAmount.textContent =
+                            userHam.toLocaleString();
+
+                        return true;
+
+                    } else {
+
+                        console.error(data.message);
+
+                        alert(data.message);
+
+                        return false;
+
+                    }
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    return false;
+
+                }
+
             };
 
             popupCancel.onclick = () => {
