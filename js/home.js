@@ -72,7 +72,7 @@ function getAndDisplayHomePageData(){
 
         if (data.currentBorder) {
             imgUserBorder.src =
-                `images/ShopItems/${currentBorder}`;
+                `images/ShopItems/${data.currentBorder}`;
         }
 
         /*
