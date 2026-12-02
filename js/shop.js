@@ -94,7 +94,7 @@ function displayShopItems(){
 
     const parts = border.replace(".png", "").split("_");
 
-    const cost = parts[1];
+    const cost = Number(parts[1]);
     const name = parts.slice(2).join(" ");
 
     const shopItem = document.createElement("div");
