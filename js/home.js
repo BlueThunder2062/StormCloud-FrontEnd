@@ -132,7 +132,25 @@ function displayProfilePic(){
 
 }
 
-makeDefaultColors();
+const currentDate = new Date();
+
+const month = currentDate.getMonth(); // 0 = Jan, 11 = Dec
+const day = currentDate.getDate();
+
+if (
+    (month === 11 && day >= 1) || // Dec 1 - Dec 31
+    (month === 0 && day <= 5)     // Jan 1 - Jan 5
+) {
+
+    makeChristmasColors();
+
+} else {
+    
+    makeDefaultColors();
+
+}
+
+
 function makeDefaultColors(){
 
     // Change background color of ALL image tiles and the scroll bar
@@ -161,6 +179,37 @@ function makeDefaultColors(){
 
     // Change TEXT color of the user's title
     document.documentElement.style.setProperty('--title-color', '#bfdaec');
+
+}
+
+function makeChristmasColors(){
+
+    // Change background color of ALL image tiles and the scroll bar
+    document.documentElement.style.setProperty('--tile-bg', '#00B42C');
+
+    // Change background color BEHIND the images (the grid background)
+    document.documentElement.style.setProperty('--bg', '#005415');
+
+    // Change background color of the announcement bar
+    document.documentElement.style.setProperty('--announcement-bg', '#A1000B');
+
+    // Change background color of the list items and scroll bar
+    document.documentElement.style.setProperty('--accent', '#2d2d31');/////////////////Didn't change as it is not seen when this pallete was made
+
+    // Change TEXT color of the list items
+    document.documentElement.style.setProperty('--text-color', '#bfdaec');/////////////////Didn't change as it is not seen when this pallete was made
+
+    // Change TEXT color of the announcement bar
+    document.documentElement.style.setProperty('--announcement-text', '#00B42C');
+
+    //Change user menu background
+    document.documentElement.style.setProperty('--sidebar-bg', '#540006');
+
+    // Change TEXT color of the username
+    document.documentElement.style.setProperty('--username-color', '#00B42C');
+
+    // Change TEXT color of the user's title
+    document.documentElement.style.setProperty('--title-color', '#00B42C');
 
 }
 
