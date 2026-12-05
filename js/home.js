@@ -185,7 +185,7 @@ function makeDefaultColors(){
 function makeChristmasColors(){
 
     // Change background color of ALL image tiles and the scroll bar
-    document.documentElement.style.setProperty('--tile-bg', '#00B42C');
+    document.documentElement.style.setProperty('--tile-bg', '#ED1827');
 
     // Change background color BEHIND the images (the grid background)
     document.documentElement.style.setProperty('--bg', '#005415');
