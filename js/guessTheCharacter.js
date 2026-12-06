@@ -591,6 +591,14 @@ async function checkRevealStatus() {
         return;
     }
 
+    //doesn't redo the html if there are no changes
+    if (
+        JSON.stringify(currentGame.teams) ===
+        JSON.stringify(updatedGame.teams)
+    ) {
+        return;
+    }
+
     currentGame = updatedGame;
     /*
     const userTeam = currentGame.teams.find(team =>
