@@ -363,6 +363,10 @@ async function getAndDisplaySavedGames() {
             const img = document.createElement("img");
             img.src = "images/LoadingGuessTheCharacterGame.png";
 
+            //centers the image in terms of left and right
+            img.style.display = "block";
+            img.style.margin = "0 auto";
+
             selectFileScreen.appendChild(img);
 
             const response = await fetch(backendString + "/getGuessTheCharacterGame", {
