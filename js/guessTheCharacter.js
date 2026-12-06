@@ -505,6 +505,8 @@ function gameClicked(game,gameImages) {
             // Disable the button
             revealButton.disabled = true;
 
+            console.log("button activated");
+
             const response = await fetch(
                 backendString + "/revealGuessCharacterTeam",
                 {
