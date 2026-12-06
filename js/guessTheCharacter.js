@@ -358,6 +358,13 @@ async function getAndDisplaySavedGames() {
 
             console.log("game clicked");
 
+            selectFileScreen.innerHTML = "";
+
+            const img = document.createElement("img");
+            img.src = "images/LoadingGuessTheCharacterGame.png";
+
+            selectFileScreen.appendChild(img);
+
             const response = await fetch(backendString + "/getGuessTheCharacterGame", {
                 method: "POST",
                 headers: {
