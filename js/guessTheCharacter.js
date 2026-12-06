@@ -463,7 +463,7 @@ function gameClicked(game,gameImages) {
         });
     ///////////////
 
-    let index = 0;
+    let index = -1;
 
     currentGame.teams.forEach(team => {
 
