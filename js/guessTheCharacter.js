@@ -370,7 +370,21 @@ async function getAndDisplaySavedGames() {
 
             const gameData = data.game;
 
-            gameClicked(gameData);
+            const response2 = await fetch(backendString + "/getGuessTheCharacterGameImages", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    gameId: game._id
+                })
+            });
+
+            const data2 = await response2.json();
+
+            const gameImages = data2.images;
+
+            gameClicked(gameData,gameImages);
         });
 
         characterGrid.appendChild(gameCard);
@@ -382,13 +396,17 @@ async function getAndDisplaySavedGames() {
 let currentGame;
 const userImage = document.getElementById("currentTeamImage");
 
+let currentGamePics;
+
 let revealInterval = null;
 
-function gameClicked(game) {
+function gameClicked(game,gameImages) {
 
     console.log(game);
 
     currentGame = game;
+
+    currentGamePics = gameImages;
 
     selectFileScreen.classList.add("hidden");
     gameScreen.classList.remove("hidden");
@@ -397,9 +415,15 @@ function gameClicked(game) {
 
     themeText.textContent = game.theme;
 
-    const userImageData = game.teams.find(team =>
+    /*const userImageData = game.teams.find(team =>
         team.players.includes(username)
-    )?.image;
+    )?.image;*/
+
+    const userImageData = currentGamePics[
+        game.teams.findIndex(team =>
+            team.players.includes(username)
+        )
+    ];
 
     if (userImageData) {
         userImage.src = userImageData;
@@ -435,7 +459,11 @@ function gameClicked(game) {
         });
     ///////////////
 
+    let index = 0;
+
     currentGame.teams.forEach(team => {
+
+        index = index + 1;
 
         // Skip the user's own team
         if (team === userTeam) {
@@ -447,7 +475,7 @@ function gameClicked(game) {
 
         const image = document.createElement("img");
         image.className = "opponent-team-image";
-        image.src = team.image;
+        image.src = currentGamePics[index];
         image.alt = "Team Character";
 
         //allows the imaage to be zoomed in on///////////
@@ -470,6 +498,9 @@ function gameClicked(game) {
 
         revealButton.addEventListener("click", async () => {
 
+            // Disable the button
+            revealButton.disabled = true;
+
             const response = await fetch(
                 backendString + "/revealGuessCharacterTeam",
                 {
@@ -491,6 +522,9 @@ function gameClicked(game) {
                 revealButton.style.display = "none";
 
             }
+
+            // Re-enable the button
+            revealButton.disabled = false;
 
         });
 
@@ -564,7 +598,7 @@ async function checkRevealStatus() {
 
     }
     */
-    gameClicked(currentGame);
+    gameClicked(currentGame,currentGamePics);
 
 }
 
