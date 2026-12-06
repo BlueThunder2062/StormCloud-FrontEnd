@@ -356,6 +356,8 @@ async function getAndDisplaySavedGames() {
 
         gameCard.addEventListener("click", async () => {
 
+            console.log("game clicked");
+
             const response = await fetch(backendString + "/getGuessTheCharacterGame", {
                 method: "POST",
                 headers: {
@@ -383,6 +385,8 @@ async function getAndDisplaySavedGames() {
             const data2 = await response2.json();
 
             const gameImages = data2.images;
+
+            console.log(gameImages);
 
             gameClicked(gameData,gameImages);
         });
