@@ -21,7 +21,7 @@ let userBorders;
 //Cosmetics
 
 let borders = ["Border_25_Christmas Wreath.png", "Border_785121202677_Rich Flex.png", "Border_66_Darth Vader's Lightsaber.png","Border_2_Teacher's Desk.png", 
-    "Border_10_Kirby Mouthful Mode.png", "Border_96_Galactic You.png"];
+    "Border_10_Kirby Mouthful Mode.png", "Border_96_Galactic You.png", "Border_27_New Year 2027.png"];
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 fetch(backendString + "/checkSession", {
