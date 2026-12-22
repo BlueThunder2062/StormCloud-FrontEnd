@@ -28,8 +28,6 @@ const day = currentDate.getDate();
 
 let borders = [];
 
-borders.push("Border_785121202677_Rich Flex.png");
-
 if (
     (month === 11 && day >= 1) || // Dec 1 - Dec 31
     (month === 0 && day <= 5)     // Jan 1 - Jan 5
@@ -39,19 +37,33 @@ if (
 
 }
 
+borders.push("Border_66_Darth Vader's Lightsaber.png");
+borders.push("Border_2_Teacher's Desk.png");
+borders.push("Border_10_Kirby Mouthful Mode.png");
+borders.push("Border_96_Galactic You.png");
+
 if (
     year === 2027 || // Any day in 2027
     (month === 11 && day >= 26)     // Dec 26 - Dec 31 of any year
 ) {
 
-    borders.push("Border_27_New Year 2027.png");
+    //if it is Dec 26 - Dec 31 then the border will be at the front, otherwise it will not necessarily be at the front
+    if(month === 11 && day >= 26){
+
+        borders.unshift("Border_27_New Year 2027.png");
+
+    }
+    else{
+
+        borders.push("Border_27_New Year 2027.png");
+
+    }
 
 }
 
-borders.push("Border_66_Darth Vader's Lightsaber.png");
-borders.push("Border_2_Teacher's Desk.png");
-borders.push("Border_10_Kirby Mouthful Mode.png");
-borders.push("Border_96_Galactic You.png");
+//ensures the Rich Flex border is always at the front
+borders.unshift("Border_785121202677_Rich Flex.png");
+
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 fetch(backendString + "/checkSession", {
