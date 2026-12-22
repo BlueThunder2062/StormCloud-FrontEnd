@@ -17,11 +17,41 @@ let userId;
 let userHam;
 let userBorders;
 
+const currentDate = new Date();
+
+const year = currentDate.getFullYear()
+const month = currentDate.getMonth(); // 0 = Jan, 11 = Dec
+const day = currentDate.getDate();
+
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //Cosmetics
 
-let borders = ["Border_25_Christmas Wreath.png", "Border_785121202677_Rich Flex.png", "Border_66_Darth Vader's Lightsaber.png","Border_2_Teacher's Desk.png", 
-    "Border_10_Kirby Mouthful Mode.png", "Border_96_Galactic You.png", "Border_27_New Year 2027.png"];
+let borders = [];
+
+borders.push("Border_785121202677_Rich Flex.png");
+
+if (
+    (month === 11 && day >= 1) || // Dec 1 - Dec 31
+    (month === 0 && day <= 5)     // Jan 1 - Jan 5
+) {
+
+    borders.push("Border_25_Christmas Wreath.png");
+
+}
+
+if (
+    year === 2027 || // Any day in 2027
+    (month === 11 && day >= 26)     // Dec 26 - Dec 31 of any year
+) {
+
+    borders.push("Border_27_New Year 2027.png");
+
+}
+
+borders.push("Border_66_Darth Vader's Lightsaber.png");
+borders.push("Border_2_Teacher's Desk.png");
+borders.push("Border_10_Kirby Mouthful Mode.png");
+borders.push("Border_96_Galactic You.png");
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 fetch(backendString + "/checkSession", {
