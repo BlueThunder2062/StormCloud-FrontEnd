@@ -1,5 +1,7 @@
 console.log("gamesBingo.js loaded");
 
+const backendString = "https://stormcloud-backend.onrender.com";//"http://localhost:3000";
+
 //components
 const waitScreen = document.getElementById("waitForConnection")
 
