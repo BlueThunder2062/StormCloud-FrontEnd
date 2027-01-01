@@ -268,3 +268,74 @@ body {
 #home-link:hover {
     background: var(--button-bg-hover);
 }
+
+/* Dialog popup */
+#myDialog {
+    background-color: var(--game-item-bg);
+    color: var(--main-text);
+    border: 2px solid var(--searchbox-bg);
+    padding: 25px;
+    width: 400px;
+    max-width: 90%;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Darken the page behind the popup */
+#myDialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+/* Popup form */
+#myDialog form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Popup text */
+#myDialog p {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* Text input */
+#userInput {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    background-color: var(--bg);
+    color: var(--main-text);
+    border: 1px solid var(--searchbox-bg);
+    font-size: 16px;
+    outline: none;
+}
+
+#userInput:focus {
+    border-color: var(--searchbox-bg);
+}
+
+/* Buttons container */
+#myDialog menu {
+    display: flex;
+    gap: 10px;
+    padding: 0;
+    margin: 20px 0 0;
+}
+
+/* Cancel and Confirm buttons */
+#myDialog menu button {
+    flex: 1;
+    padding: 10px;
+    background-color: var(--add-game-btn);
+    color: var(--add-game-btn-text);
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Button hover */
+#myDialog menu button:hover {
+    background-color: var(--add-game-btn-hover);
+}
