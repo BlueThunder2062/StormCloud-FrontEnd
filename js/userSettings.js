@@ -71,6 +71,8 @@ function getAndDisplayUserSettingsPageData(){
 
         colorRectangle.style.backgroundColor = data.userColor;
 
+        console.log(data.userColor);
+
         if(data.profilePic != null){
 
             imgUserIcon.src = data.profilePic;
