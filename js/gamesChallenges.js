@@ -1,5 +1,7 @@
 console.log("gamesChallenges.js loaded");
 
+const backendString = "https://stormcloud-backend.onrender.com";//"http://localhost:3000";
+
 //components
 const waitScreen = document.getElementById("waitForConnection")
 const mainScreen = document.getElementById("app-container")
