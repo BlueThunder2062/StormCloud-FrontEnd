@@ -227,7 +227,7 @@ async function addChallenge(challengeType, challengeText) {
     }
 
     try {
-        console.log("Game name being sent:", JSON.stringify(currentGame.name));
+        
         const response = await fetch(backendString + "/addGameChallenge", {
             method: "POST",
             headers: {
