@@ -12,6 +12,7 @@ const borderSelect = document.getElementById("border-select");
 const titleSelect = document.getElementById("title-select");
 const hiddenSettings = document.getElementById("hiddenSettings");
 const logoutLink = document.getElementById("logoutLink");
+const colorRectangle = document.getElementById("color-rectangle");
 
 //Heartbeat that keeps the server awake as long as the user is on the website
 import { startHeartbeat } from "./heartbeat.js";
@@ -67,6 +68,8 @@ function getAndDisplayUserSettingsPageData(){
         //handle displaying data here
 
         txtUsername.textContent = data.username;
+
+        colorRectangle.style.backgroundColor = data.userColor;
 
         if(data.profilePic != null){
 
