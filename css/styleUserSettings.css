@@ -198,4 +198,19 @@ body {
     border-radius: 10px;
     margin-top: 25px;
     cursor: pointer;
+    background: transparent;
+}
+
+#color-rectangle::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+#color-rectangle::-webkit-color-swatch {
+    border: none;
+    border-radius: 10px;
+}
+
+#color-rectangle::-moz-color-swatch {
+    border: none;
+    border-radius: 10px;
 }

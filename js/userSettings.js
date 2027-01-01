@@ -201,8 +201,8 @@ function toBase64(file) {
 }
 
 //Runs when the user picks a new color
-colorRectangle.addEventListener("input", () => {
-    console.log("Selected color:", colorRectangle.value);
+colorRectangle.addEventListener("change", () => {
+    console.log("Final color:", colorRectangle.value);
 });
 
 function setDefaultColors(){
