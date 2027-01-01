@@ -146,9 +146,34 @@ function displayChallenges(game) {
     });
 }
 
+function openChallengePopup(challengeType) {
+    const popup = document.getElementById("addChallengePopup");
+    const title = document.getElementById("popupTitle");
+    const input = document.getElementById("newChallengeInput");
+
+    // Set title based on challenge type
+    if (challengeType === "quick") {
+        title.textContent = "Add Quick Challenge";
+    }
+    else {
+        title.textContent = "Add Long Challenge";
+    }
+
+    // Clear previous input
+    input.value = "";
+
+    // Show popup
+    popup.style.display = "flex";
+
+    // Automatically focus textbox
+    input.focus();
+}
+
 addShortChallengeBtn.addEventListener("click", () => {
 
     console.log("Short Button clicked!");
+
+    openChallengePopup("quick");
 
 });
 
@@ -156,4 +181,30 @@ addLongChallengeBtn.addEventListener("click", () => {
 
     console.log("Long Button clicked!");
 
+    openChallengePopup("long");
+
+});
+
+const popup = document.getElementById("addChallengePopup");
+const input = document.getElementById("newChallengeInput");
+
+// Cancel button
+document.getElementById("cancelChallengeBtn").addEventListener("click", () => {
+    popup.style.display = "none";
+});
+
+// Confirm button
+document.getElementById("confirmChallengeBtn").addEventListener("click", () => {
+    const challengeText = input.value.trim();
+
+    if (challengeText === "") {
+        return;
+    }
+
+    console.log("Challenge Type:", currentChallengeType);
+    console.log("Challenge Text:", challengeText);
+
+    // We'll add the database functionality here later
+
+    popup.style.display = "none";
 });

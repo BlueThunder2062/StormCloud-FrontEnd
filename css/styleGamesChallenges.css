@@ -164,3 +164,70 @@ body {
     margin-bottom: 10px;
     color: var(--text-main);
 }
+
+/* Background overlay */
+.popupOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Popup box */
+.popupContent {
+    background-color: #332717;
+    padding: 25px;
+    width: 400px;
+    max-width: 90%;
+    box-sizing: border-box;
+    text-align: center;
+    border: 2px solid #b8860b;
+}
+
+/* Popup title */
+.popupContent h2 {
+    color: white;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Text input */
+#newChallengeInput {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    background-color: #1c160e;
+    color: white;
+    border: 1px solid #b8860b;
+    font-size: 16px;
+    outline: none;
+}
+
+#newChallengeInput:focus {
+    border-color: #ffd700;
+}
+
+/* Buttons container */
+.popupButtons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Buttons */
+.popupButtons button {
+    flex: 1;
+    padding: 10px;
+    background-color: #b8860b;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.popupButtons button:hover {
+    background-color: #d4a017;
+}
