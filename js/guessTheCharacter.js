@@ -54,7 +54,7 @@ fetch(backendString + "/checkSession", {
 });
 
 //Heartbeat that keeps the server awake as long as the user is on the website
-import { startHeartbeat } from "./heartbeat.js";
+import { startHeartbeat, stopHeartbeat } from "./heartbeat.js";
 startHeartbeat(backendString + "/ping");
 
 const createGameBtn = document.getElementById("addGameBtn")
@@ -416,6 +416,9 @@ let currentGamePics;
 let revealInterval = null;
 
 function gameClicked(game,gameImages) {
+
+    //stops the heartbeat since we are already making constant requests to the server so it won't turn off.
+    stopHeartbeat();
 
     console.log(game);
 
