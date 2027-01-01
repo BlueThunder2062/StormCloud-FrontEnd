@@ -11,6 +11,9 @@ const entireScreen = document.getElementById("pageWrapper")
 const gameNameDisplay = document.getElementById("selectedGameName");
 const searchTextBox = document.getElementById("gameFilter");
 
+console.log(addShortChallengeBtn);
+console.log(addLongChallengeBtn);
+
 //hides the screen at the start
 entireScreen.style.visibility = "hidden";
 
