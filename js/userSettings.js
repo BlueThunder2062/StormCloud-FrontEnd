@@ -69,7 +69,7 @@ function getAndDisplayUserSettingsPageData(){
 
         txtUsername.textContent = data.username;
 
-        colorRectangle.style.backgroundColor = data.userColor;
+        colorRectangle.value = data.userColor;
 
         console.log(data.userColor);
 
@@ -199,6 +199,11 @@ function toBase64(file) {
         reader.onerror = reject;
     });
 }
+
+//Runs when the user picks a new color
+colorRectangle.addEventListener("input", () => {
+    console.log("Selected color:", colorRectangle.value);
+});
 
 function setDefaultColors(){
 
