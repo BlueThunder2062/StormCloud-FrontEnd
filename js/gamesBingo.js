@@ -189,22 +189,6 @@ createGameBtn.addEventListener("click", async () => {
     displaySelectableUsers();
     displaySelectableGames();
 
-    // Display all users and their IDs
-    console.log("ALL USERS:");
-    allUsers.forEach(user => {
-        console.log("Username:", user.username, "| ID:", user.id);
-    });
-
-    // Display selected user IDs
-    //console.log("SELECTED USER IDs:", selectedUsers);
-
-    // Display all games and their owner IDs
-    console.log("ALL GAMES:");
-    allGames.forEach(game => {
-        console.log("Game:", game.name, "| Owner IDs:", game.owners);
-    });
-
-
 });
 
 function displaySelectableUsers() {
@@ -223,7 +207,7 @@ function displaySelectableUsers() {
         playerDiv.textContent = user.username;
 
         // Store the user's ID
-        playerDiv.dataset.userId = user.id;
+        playerDiv.dataset.userId = user._id;
 
         // Detect when the player is selected or unselected
         playerDiv.addEventListener("click", () => {
