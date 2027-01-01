@@ -241,7 +241,8 @@ async function addChallenge(challengeType, challengeText) {
         });
 
         if (!response.ok) {
-            throw new Error("Failed to add challenge");
+            const errorData = await response.text();
+            throw new Error(`Failed to add challenge: ${errorData}`);
         }
 
         // Update the local game object
