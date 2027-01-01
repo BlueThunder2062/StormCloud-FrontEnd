@@ -189,7 +189,21 @@ createGameBtn.addEventListener("click", async () => {
     displaySelectableUsers();
     displaySelectableGames();
 
-    console.log(allGames);
+    // Display all users and their IDs
+    console.log("ALL USERS:");
+    allUsers.forEach(user => {
+        console.log("Username:", user.username, "| ID:", user.id);
+    });
+
+    // Display selected user IDs
+    console.log("SELECTED USER IDs:", selectedUsers);
+
+    // Display all games and their owner IDs
+    console.log("ALL GAMES:");
+    allGames.forEach(game => {
+        console.log("Game:", game.name, "| Owner IDs:", game.owners);
+    });
+
 
 });
 
