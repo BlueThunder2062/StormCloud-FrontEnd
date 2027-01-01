@@ -31,6 +31,8 @@ fetch(backendString + "/checkSession", {
 
         userId = data.userId;
 
+        await getGames();
+
     } else {
         
         window.location.href = "index.html";
@@ -43,10 +45,31 @@ fetch(backendString + "/checkSession", {
 
 });
 
+//Heartbeat that keeps the server awake as long as the user is on the website
+import { startHeartbeat } from "./heartbeat.js";
+startHeartbeat(backendString + "/ping");
+
 addShortChallengeBtn.disabled = true;
 addLongChallengeBtn.disabled = true;
 
 let currentGame = null;
+
+let games;
+
+async function getGames() {
+    try {
+        const response = await fetch(backendString + "/getGamesChallengesPageData");
+
+        if (!response.ok) {
+            throw new Error("Failed to retrieve games");
+        }
+
+        games = await response.json();
+    }
+    catch (error) {
+        console.error("Error retrieving games:", error);
+    }
+}
 
 addShortChallengeBtn.addEventListener("click", () => {
 
