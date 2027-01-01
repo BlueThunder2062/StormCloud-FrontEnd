@@ -215,7 +215,50 @@ document.getElementById("confirmChallengeBtn").addEventListener("click", () => {
     console.log("Challenge Type:", currentChallengeType);
     console.log("Challenge Text:", challengeText);
 
-    // We'll add the database functionality here later
+    addChallenge(currentChallengeType, challengeText);
 
     popup.style.display = "none";
 });
+
+async function addChallenge(challengeType, challengeText) {
+    if (!currentGame) {
+        console.error("No game selected");
+        return false;
+    }
+
+    try {
+        const response = await fetch(backendString + "/addGameChallenge", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify({
+                challengeType: challengeType,
+                gameName: currentGame.name,
+                challengeText: challengeText
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to add challenge");
+        }
+
+        // Update the local game object
+        if (challengeType === "quick") {
+            currentGame.quickChallenges.push(challengeText);
+        }
+        else {
+            currentGame.longChallenges.push(challengeText);
+        }
+
+        // Refresh the displayed challenges
+        displayChallenges(currentGame);
+
+        return true;
+    }
+    catch (error) {
+        console.error("Error adding challenge:", error);
+        return false;
+    }
+}
