@@ -12,8 +12,12 @@ const imgUserBorder = document.getElementById("userBorder");
 //const voiceLoungeImage = document.getElementById("voiceLounge");
 const gamesRankingImage = document.getElementById("gamesRanking");
 const gameChallengesImage = document.getElementById("gameChallenges");
+const gamesBingoImage = document.getElementById("gamesBingo");
 const guessCharacterImage = document.getElementById("guessTheCharacter");
 const shopImage = document.getElementById("shop");
+
+//1 out of this number that you'll get an alternate mouse on image for Games Bingo
+const oddsOfGettingGamesBingoRareImage = 1000
 
 //component that allows the user to input a file
 const fileInput = document.getElementById("fileInput");
@@ -288,6 +292,52 @@ gameChallengesImage.addEventListener("mouseenter", () => {
 });
 gameChallengesImage.addEventListener("mouseleave", () => {
     gameChallengesImage.src = "images/GameChallengesMouseOff.png";
+});
+
+gamesBingoImage.addEventListener("click", () => window.location.href = "gamesBingo.html");
+
+//makes it so the hover image is displayed when the mouse is hovered over
+gamesBingoImage.addEventListener("mouseenter", () => {
+
+    //random number formula
+    //Math.floor(Math.random() * (max - min + 1)) + min;
+
+    let randomNum = Math.floor(Math.random() * (oddsOfGettingGamesBingoRareImage - 0 + 1)) + 0;
+
+    if(randomNum == 27)
+    {
+
+        randomNum = Math.floor(Math.random() * (2 - 0 + 1)) + 0;
+
+        if(randomNum == 0){
+
+            gamesBingoImage.src = "images/GamesBingoMouseOnCheckerBoard.png";
+
+        }
+        else if(randomNum == 1){
+
+            gamesBingoImage.src = "images/GamesBingoMouseOnHeart.png";
+
+        }
+        else{
+
+            gamesBingoImage.src = "images/GamesBingoMouseOnSmile.png";
+
+        }
+
+    }
+    else
+    {
+
+        randomNum = Math.floor(Math.random() * (11 - 0 + 1)) + 0;
+
+        gamesBingoImage.src = "images/GamesBingoMouseOn" + randomNum + ".png";
+
+    }
+
+});
+gamesBingoImage.addEventListener("mouseleave", () => {
+    gamesBingoImage.src = "images/GamesBingoMouseOff.png";
 });
 
 //Takes user to guess the character

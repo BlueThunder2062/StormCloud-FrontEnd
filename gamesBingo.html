@@ -9,9 +9,9 @@
     <link rel="icon" type="image/png" href="images/GamesBingoMouseOff.png">
 </head>
 <body>
-<!--
+
     <div id="waitForConnection">Connecting to server. This may take about 60 seconds if server is asleep.</div>
-     SCREEN 1 --><!-- Example game cards 
+     <!--SCREEN 1 --> 
       
     <div id="screen1" class="screen">
 
@@ -21,7 +21,7 @@
                 <img src="images/GamesBingoCreateGame.png" alt="Create New Game">
                 <p>Create New Game</p>
             </div>
-      
+      <!-- Example game cards
             <div class="game-card">
                 <div class="game-value">55 x 55</div>
                 <p>Player 1 | Player 2</p>
@@ -70,27 +70,28 @@
 
                 <!-- Players -->
                 <div class="selection-column" id="playersColumn">
+                    <!--Example
                     <div class="selection-item">Player 1</div>
                     <div class="selection-item">Player 2</div>
-                    <div class="selection-item">Player 3</div>
+                    <div class="selection-item">Player 3</div>-->
                 </div>
 
                 <!-- Games -->
-                <div class="selection-column" id="gamesColumn">
+                <div class="selection-column" id="gamesColumn"><!--Example
                     <div class="selection-item">The Legend of Zelda Ocarina of Time HD Return of the triforce</div>
                     <div class="selection-item">Half Life: Blue Shift</div>
                     <div class="selection-item">Golf With Your Friends</div>
-                    <div class="selection-item">STAR WARS Knights of the Old Republic II: The Sith Lords</div>
+                    <div class="selection-item">STAR WARS Knights of the Old Republic II: The Sith Lords</div>-->
                 </div>
 
                 <!-- Challenges -->
-                <div class="selection-column" id="challengesColumn">
+                <div class="selection-column" id="challengesColumn"><!--Example
                     <div class="selection-item">The Legend of Zelda Ocarina of Time HD Return of the triforce: find 2 rocks</div>
                     <div class="selection-item">Challenge 2</div>
                     <div class="selection-item">Challenge 3</div>
                     <div class="selection-item">Challenge 4</div>
                     <div class="selection-item">Challenge 5</div>
-                    <div class="selection-item">STAR WARS Knights of the Old Republic II: The Sith Lord: Find 10 Kyber crystals before the Death Star explodes</div>
+                    <div class="selection-item">STAR WARS Knights of the Old Republic II: The Sith Lord: Find 10 Kyber crystals before the Death Star explodes</div>-->
                 </div>
 
             </div>
@@ -103,7 +104,7 @@
     </div>
 
     <!-- SCREEN 3: BINGO GAME -->
-<div id="screen3">
+<div id="screen3" class="hidden">
 
     <!-- Sidebar -->
     <div class="bingo-sidebar">
@@ -118,8 +119,7 @@
 
         <!-- Player List -->
         <div id="bingoPlayersList">
-
-            <!-- Example Player -->
+<!--Example
             <div class="bingo-player">
 
                 <div class="bingo-player-icon">
@@ -143,7 +143,6 @@
 
             </div>
 
-            <!-- Example Player -->
             <div class="bingo-player">
 
                 <div class="bingo-player-icon">
@@ -166,7 +165,7 @@
                 <div class="bingo-player-score">27</div>
 
             </div>
-            <!-- Example Player -->
+            
             <div class="bingo-player">
 
                 <div class="bingo-player-icon">
@@ -189,7 +188,7 @@
                 <div class="bingo-player-score">27</div>
 
             </div>
-            <!-- Example Player -->
+            
             <div class="bingo-player">
 
                 <div class="bingo-player-icon">
@@ -212,7 +211,7 @@
                 <div class="bingo-player-score">27</div>
 
             </div>
-            <!-- Example Player -->
+            
             <div class="bingo-player">
 
                 <div class="bingo-player-icon">
@@ -235,7 +234,7 @@
                 <div class="bingo-player-score">27</div>
 
             </div>
-            <!-- Example Player -->
+            
             <div class="bingo-player">
 
                 <div class="bingo-player-icon">
@@ -258,7 +257,7 @@
                 <div class="bingo-player-score">27</div>
 
             </div>
-            <!-- Example Player -->
+            
             <div class="bingo-player">
 
                 <div class="bingo-player-icon">
@@ -281,7 +280,7 @@
                 <div class="bingo-player-score">27</div>
 
             </div>
-            <!-- Example Player -->
+            
             <div class="bingo-player">
 
                 <div class="bingo-player-icon">
@@ -304,7 +303,7 @@
                 <div class="bingo-player-score">27</div>
 
             </div>
-
+-->
         </div>
 
         <a href="home.html" id="bingoHomeButton">
@@ -319,8 +318,8 @@
 
         <div id="bingoBoard" class="bingo-board">
 
-            <!-- Example 4x4 Board -->
-
+            <!-- Example Board -->
+<!--
             <div class="bingo-square">Challenge Example</div>
             <div class="bingo-square">Challenge Example</div>
             <div class="bingo-square">Challenge Example</div>
@@ -339,7 +338,7 @@
             <div class="bingo-square">Challenge Example</div>
             <div class="bingo-square">Challenge Example</div>
             <div class="bingo-square">Challenge Example</div>
-            <div class="bingo-square">Challenge Example</div><!--
+            <div class="bingo-square">Challenge Example</div>
 
             <div class="bingo-square">Challenge Example</div>
             <div class="bingo-square">Challenge Example</div>
@@ -451,14 +450,13 @@
     </div>
 
 </div>
-    <!--
+    
     <div id="navigationBar">
         <a id="homeButton" href="home.html">
             ← Back to Storm Cloud Home
         </a>
-    </div>-->
+    </div><!---->
 
-    <!--<script type="module" src="js/gamesBingo.js"></script> ADD THIS BACK (and remove the script tag below) WHEN PUSHING THIS TO GITHUB!!!!!!!!!!!!!!!!!!!-->
-    <script src="js/gamesBingo.js"></script>
+    <script type="module" src="js/gamesBingo.js"></script>
 </body>
 </html>
