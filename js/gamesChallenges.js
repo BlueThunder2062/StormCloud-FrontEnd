@@ -55,8 +55,8 @@ fetch(backendString + "/checkSession", {
 import { startHeartbeat } from "./heartbeat.js";
 startHeartbeat(backendString + "/ping");
 
-addShortChallengeBtn.disabled = true;
-addLongChallengeBtn.disabled = true;
+//addShortChallengeBtn.disabled = true;
+//addLongChallengeBtn.disabled = true;
 
 let currentGame = null;
 
@@ -184,7 +184,6 @@ addLongChallengeBtn.addEventListener("click", () => {
     openChallengePopup("long");
 
 });
-console.log("Event listeners registered!");
 
 const popup = document.getElementById("addChallengePopup");
 const input = document.getElementById("newChallengeInput");
