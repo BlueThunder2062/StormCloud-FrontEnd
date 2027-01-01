@@ -167,7 +167,7 @@ const createGameBtn = document.getElementById("addGameBtn");
 //this will contian the usernames and their ids
 let allUsers;
 
-//this will contian the names and the quick challenges and long challenges
+//this will contian the names and who owns the games and the quick challenges and long challenges
 let allGames;
 
 createGameBtn.addEventListener("click", async () => {
@@ -186,7 +186,45 @@ createGameBtn.addEventListener("click", async () => {
 
     allGames = gameData.games;
 
-    console.log(allUsers);
+    displaySelectableUsers();
+
     console.log(allGames);
 
 });
+
+function displaySelectableUsers() {
+
+    const playersColumn = document.getElementById("playersColumn");
+
+    // Clear existing players
+    playersColumn.innerHTML = "";
+
+    // Add each user
+    allUsers.forEach(user => {
+
+        const playerDiv = document.createElement("div");
+        playerDiv.classList.add("selection-item");
+
+        playerDiv.textContent = user.username;
+
+        // Store the user's ID
+        playerDiv.dataset.userId = user.id;
+
+        // Detect when the player is selected or unselected
+        playerDiv.addEventListener("click", () => {
+
+            playerDiv.classList.toggle("selected");
+
+            if (playerDiv.classList.contains("selected")) {
+                console.log("Selected:", user.username);
+            } else {
+                console.log("Unselected:", user.username);
+            }
+
+        });
+
+        playersColumn.appendChild(playerDiv);
+
+    });
+
+}
