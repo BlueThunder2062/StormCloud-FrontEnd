@@ -196,7 +196,7 @@ createGameBtn.addEventListener("click", async () => {
     });
 
     // Display selected user IDs
-    console.log("SELECTED USER IDs:", selectedUsers);
+    //console.log("SELECTED USER IDs:", selectedUsers);
 
     // Display all games and their owner IDs
     console.log("ALL GAMES:");
