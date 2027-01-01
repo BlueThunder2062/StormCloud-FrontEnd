@@ -167,6 +167,9 @@ const createGameBtn = document.getElementById("addGameBtn");
 //this will contian the usernames and their ids
 let allUsers;
 
+//this will contian the names and the quick challenges and long challenges
+let allGames;
+
 createGameBtn.addEventListener("click", async () => {
 
     selectFileScreen.classList.remove("screen");
@@ -177,5 +180,13 @@ createGameBtn.addEventListener("click", async () => {
     const userData = await userResponse.json();
 
     allUsers = userData.users;
+
+    const gameResponse = await fetch(backendString + "/getAllGamesAndChallenges");
+    const gameData = await gameResponse.json();
+
+    allGames = gameData.games;
+
+    console.log(allUsers);
+    console.log(allGames);
 
 });
