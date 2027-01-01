@@ -1,5 +1,46 @@
 console.log("gamesBingo.js loaded");
 
+//components
+const waitScreen = document.getElementById("waitForConnection")
+
+const selectFileScreen = document.getElementById("screen1");
+const createGameScreen = document.getElementById("screen2");
+const gameScreen = document.getElementById("screen3");
+
+fetch(backendString + "/checkSession", {
+    method: "POST",
+    credentials: "include"   // ← sends the real session cookie automatically
+})
+.then(res => res.json())
+.then(async data => {
+    if (data.valid) {
+        
+        //valid data so user can stay
+
+        //gets rid of the disclaimer and shows the main screen
+        waitScreen.style.display = "none";
+        selectFileScreen.classList.remove("hidden");
+        selectFileScreen.classList.add("screen");
+
+        userId = data.userId;
+
+    } else {
+        
+        //window.location.href = "index.html";
+
+    }
+})
+.catch(err => {
+    
+    console.log(err);
+    //window.location.href = "index.html";
+
+});
+
+//Heartbeat that keeps the server awake as long as the user is on the website
+import { startHeartbeat, stopHeartbeat } from "./heartbeat.js";
+startHeartbeat(backendString + "/ping");
+
 // Allow players, games, and challenges to be selected
 document.querySelectorAll("#screen2 .selection-item").forEach(item => {
 
@@ -57,7 +98,7 @@ function resizeBingoBoard() {
 }
 
 //runs the function once so it fits properly on the user's screen and then runs it when the screen resizes
-resizeBingoBoard();
+//resizeBingoBoard();
 window.addEventListener("resize", resizeBingoBoard);
 
 //Sets the size of the bingo board. eg. makes it a 9x9 or a 2x2 or a 3x3 ect.
@@ -96,7 +137,7 @@ function clearBingoBoard() {
     board.innerHTML = "";
 }
 
-test();
+//test();
 function test(){
 console.log("test");
     clearBingoBoard();
