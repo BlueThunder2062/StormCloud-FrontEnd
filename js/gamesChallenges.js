@@ -8,6 +8,8 @@ const mainScreen = document.getElementById("app-container")
 const addShortChallengeBtn = document.getElementById("addShortChallengeBtn")
 const addLongChallengeBtn = document.getElementById("addLongChallengeBtn")
 const entireScreen = document.getElementById("pageWrapper")
+const gameNameDisplay = document.getElementById("selectedGameName");
+const searchTextBox = document.getElementById("gameFilter");
 
 //hides the screen at the start
 entireScreen.style.visibility = "hidden";
@@ -75,6 +77,10 @@ async function getGames() {
     }
 }
 
+searchTextBox.addEventListener("input", () => {
+    displayGames(searchTextBox.value);
+});
+
 // Sort games alphabetically by name
 function sortGames() {
     games.sort((a, b) => a.name.localeCompare(b.name));
@@ -97,6 +103,10 @@ function displayGames(searchString) {
             // Add click event
             gameDiv.addEventListener("click", () => {
                 console.log("Clicked game:", game.name);
+
+                currentGame = game;
+
+                gameNameDisplay.textContent = game.name;
 
                 // Add whatever functionality you want here
             });
