@@ -201,8 +201,31 @@ function toBase64(file) {
 }
 
 //Runs when the user picks a new color
-colorRectangle.addEventListener("change", () => {
-    console.log("Final color:", colorRectangle.value);
+colorRectangle.addEventListener("change", async () => {
+
+    const userColor = colorRectangle.value;
+
+    try {
+        const response = await fetch(backendString + "/uploadUserColor", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify({ userColor })
+        });
+
+        if (!response.ok) {
+            console.error("Failed to save user color");
+            return;
+        }
+
+        console.log("User color saved successfully!");
+
+    } catch (err) {
+        console.error("Error saving user color:", err);
+    }
+
 });
 
 function setDefaultColors(){
