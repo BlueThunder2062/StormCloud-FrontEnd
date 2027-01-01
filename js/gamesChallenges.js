@@ -108,11 +108,41 @@ function displayGames(searchString) {
 
                 gameNameDisplay.textContent = game.name;
 
-                // Add whatever functionality you want here
+                displayChallenges(game);
+
             });
 
             gamesList.appendChild(gameDiv);
         }
+    });
+}
+
+function displayChallenges(game) {
+    const quickChallenges = document.getElementById("quickChallenges");
+    const longChallenges = document.getElementById("longChallenges");
+
+    // Clear existing challenges
+    quickChallenges.innerHTML = "";
+    longChallenges.innerHTML = "";
+
+    // Add short challenges
+    game.shortChallenges.forEach(challenge => {
+        const challengeDiv = document.createElement("div");
+
+        challengeDiv.className = "challengeRow";
+        challengeDiv.textContent = challenge;
+
+        quickChallenges.appendChild(challengeDiv);
+    });
+
+    // Add long challenges
+    game.longChallenges.forEach(challenge => {
+        const challengeDiv = document.createElement("div");
+
+        challengeDiv.className = "challengeRow";
+        challengeDiv.textContent = challenge;
+
+        longChallenges.appendChild(challengeDiv);
     });
 }
 
