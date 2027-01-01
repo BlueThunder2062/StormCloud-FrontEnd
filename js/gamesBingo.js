@@ -1,0 +1,116 @@
+console.log("gamesBingo.js loaded");
+
+// Allow players, games, and challenges to be selected
+document.querySelectorAll("#screen2 .selection-item").forEach(item => {
+
+    item.addEventListener("click", () => {
+        item.classList.toggle("selected");
+    });
+
+});
+
+//changes how the board fits on the screen
+function resizeBingoBoard() {
+    const board = document.getElementById("bingoBoard");
+    const area = document.querySelector(".bingo-board-area");
+
+    if (!board || !area) return;
+
+    const boardSize = parseInt(
+        getComputedStyle(board).getPropertyValue("--board-size")
+    );
+
+    if (!Number.isInteger(boardSize) || boardSize < 1) return;
+
+    const styles = getComputedStyle(area);
+
+    const availableWidth =
+        area.clientWidth -
+        parseFloat(styles.paddingLeft) -
+        parseFloat(styles.paddingRight);
+
+    const availableHeight =
+        area.clientHeight -
+        parseFloat(styles.paddingTop) -
+        parseFloat(styles.paddingBottom);
+
+    const gap = 15;
+
+    const squareWidth =
+        (availableWidth - gap * (boardSize - 1)) / boardSize;
+
+    const squareHeight =
+        (availableHeight - gap * (boardSize - 1)) / boardSize;
+
+    // Minimum square size before scrolling begins
+    const minSquareSize = 80;
+
+    // Maximum square size
+    const maxSquareSize = 250;
+
+    const squareSize = Math.max(
+        minSquareSize,
+        Math.min(maxSquareSize, squareWidth, squareHeight)
+    );
+
+    board.style.setProperty("--square-size", `${squareSize}px`);
+}
+
+//runs the function once so it fits properly on the user's screen and then runs it when the screen resizes
+resizeBingoBoard();
+window.addEventListener("resize", resizeBingoBoard);
+
+//Sets the size of the bingo board. eg. makes it a 9x9 or a 2x2 or a 3x3 ect.
+function setBingoBoardSize(size) {
+    const board = document.getElementById("bingoBoard");
+
+    // Set the number of rows and columns
+    board.style.setProperty("--board-size", size);
+
+    // Resize squares to fit the available space
+    resizeBingoBoard();
+}
+
+//this add a square to the bingo board so you can create it dynamically.
+function addBingoSquare(challengeText) {
+    const board = document.getElementById("bingoBoard");
+
+    const square = document.createElement("div");
+
+    square.classList.add("bingo-square");
+    square.textContent = challengeText;
+
+    // Click event
+    square.addEventListener("click", () => {
+        console.log("Clicked:", challengeText);
+
+        // Add whatever you want to happen when clicked here.
+        test();
+    });
+
+    board.appendChild(square);
+}
+
+function clearBingoBoard() {
+    const board = document.getElementById("bingoBoard");
+    board.innerHTML = "";
+}
+
+test();
+function test(){
+console.log("test");
+    clearBingoBoard();
+
+    setBingoBoardSize(3);
+
+    addBingoSquare("Challenge 1");
+    addBingoSquare("Challenge 2");
+    addBingoSquare("Challenge 3");
+    addBingoSquare("Challenge 4");
+    addBingoSquare("Challenge 5");
+    addBingoSquare("Challenge 6");
+    addBingoSquare("Challenge 7");
+    addBingoSquare("Challenge 8");
+    addBingoSquare("Challenge 9");
+
+}

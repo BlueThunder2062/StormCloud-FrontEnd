@@ -61,6 +61,8 @@ if (
 
 }
 
+borders.push("Border_103_Samus's Helmet.png");
+
 //ensures the Rich Flex border is always at the front
 borders.unshift("Border_785121202677_Rich Flex.png");
 

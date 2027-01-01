@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess The Character</title>
+
+    <link rel="stylesheet" href="css/styleGamesBingo.css">
+    <link rel="icon" type="image/png" href="images/GamesBingoMouseOff.png">
+</head>
+<body>
+<!--
+    <div id="waitForConnection">Connecting to server. This may take about 60 seconds if server is asleep.</div>
+     SCREEN 1 --><!-- Example game cards 
+      
+    <div id="screen1" class="screen">
+
+        <div id="characterGrid" class="character-grid">
+
+            <div class="addGame-card" id = "addGameBtn">
+                <img src="images/GamesBingoCreateGame.png" alt="Create New Game">
+                <p>Create New Game</p>
+            </div>
+      
+            <div class="game-card">
+                <div class="game-value">55 x 55</div>
+                <p>Player 1 | Player 2</p>
+            </div>
+
+            <div class="game-card">
+                <div class="game-value">2</div>
+                <p>Player 1 | Player 2</p>
+            </div>
+
+            <div class="game-card">
+                <div class="game-value">3</div>
+                <p>All characters like to sing.</p>
+            </div>
+           -->
+        </div>
+
+    </div>
+
+    <!-- SCREEN 2: CREATE GAME -->
+    <div id="screen2" class="hidden">
+
+        <div class="create-game-container">
+
+            <!-- Board Size -->
+            <div class="board-size-container">
+                <label for="boardSize">Board Size:</label>
+                <input type="number" id="boardSize" min="1" value="5">
+            </div>
+
+            <!-- Challenge Type Checkboxes -->
+            <div class="challenge-options">
+                <label>
+                    Short Challenges
+                    <input type="checkbox" id="shortChallenges" checked>
+                </label>
+
+                <label>
+                    Long Challenges
+                    <input type="checkbox" id="longChallenges">
+                </label>
+            </div>
+
+            <!-- Selection Columns -->
+            <div class="selection-columns">
+
+                <!-- Players -->
+                <div class="selection-column" id="playersColumn">
+                    <div class="selection-item">Player 1</div>
+                    <div class="selection-item">Player 2</div>
+                    <div class="selection-item">Player 3</div>
+                </div>
+
+                <!-- Games -->
+                <div class="selection-column" id="gamesColumn">
+                    <div class="selection-item">The Legend of Zelda Ocarina of Time HD Return of the triforce</div>
+                    <div class="selection-item">Half Life: Blue Shift</div>
+                    <div class="selection-item">Golf With Your Friends</div>
+                    <div class="selection-item">STAR WARS Knights of the Old Republic II: The Sith Lords</div>
+                </div>
+
+                <!-- Challenges -->
+                <div class="selection-column" id="challengesColumn">
+                    <div class="selection-item">The Legend of Zelda Ocarina of Time HD Return of the triforce: find 2 rocks</div>
+                    <div class="selection-item">Challenge 2</div>
+                    <div class="selection-item">Challenge 3</div>
+                    <div class="selection-item">Challenge 4</div>
+                    <div class="selection-item">Challenge 5</div>
+                    <div class="selection-item">STAR WARS Knights of the Old Republic II: The Sith Lord: Find 10 Kyber crystals before the Death Star explodes</div>
+                </div>
+
+            </div>
+
+            <!-- Create Game Button -->
+            <button id="createBingoGameBtn">Create Game</button>
+
+        </div>
+
+    </div>
+
+    <!-- SCREEN 3: BINGO GAME -->
+<div id="screen3">
+
+    <!-- Sidebar -->
+    <div class="bingo-sidebar">
+
+        <button id="completeBingoGameBtn" class="bingo-sidebar-button">
+            Complete Game
+        </button>
+
+        <button id="deleteBingoGameBtn" class="bingo-sidebar-button">
+            Delete Game
+        </button>
+
+        <!-- Player List -->
+        <div id="bingoPlayersList">
+
+            <!-- Example Player -->
+            <div class="bingo-player">
+
+                <div class="bingo-player-icon">
+                    <img class="icon-base"
+                         src="images/DefaultProfilePicture.png"
+                         alt="Player Profile Picture">
+
+                    <img class="icon-border"
+                         src="images/ShopItems/Border_10_Kirby Mouthful Mode.png"
+                         alt="">
+                </div>
+
+                <div class="bingo-player-info">
+                    <div class="bingo-player-name">Username</div>
+                    <div class="bingo-player-title">Title</div>
+                </div>
+
+                <div class="bingo-player-color"></div>
+
+                <div class="bingo-player-score">5</div>
+
+            </div>
+
+            <!-- Example Player -->
+            <div class="bingo-player">
+
+                <div class="bingo-player-icon">
+                    <img class="icon-base"
+                         src="images/DefaultProfilePicture.png"
+                         alt="Player Profile Picture">
+
+                    <img class="icon-border"
+                         src="images/ShopItems/Border_25_Christmas Wreath.png"
+                         alt="">
+                </div>
+
+                <div class="bingo-player-info">
+                    <div class="bingo-player-name">Username</div>
+                    <div class="bingo-player-title">Title</div>
+                </div>
+
+                <div class="bingo-player-color"></div>
+
+                <div class="bingo-player-score">27</div>
+
+            </div>
+            <!-- Example Player -->
+            <div class="bingo-player">
+
+                <div class="bingo-player-icon">
+                    <img class="icon-base"
+                         src="images/DefaultProfilePicture.png"
+                         alt="Player Profile Picture">
+
+                    <img class="icon-border"
+                         src="images/ShopItems/Border_25_Christmas Wreath.png"
+                         alt="">
+                </div>
+
+                <div class="bingo-player-info">
+                    <div class="bingo-player-name">Username</div>
+                    <div class="bingo-player-title">Title</div>
+                </div>
+
+                <div class="bingo-player-color"></div>
+
+                <div class="bingo-player-score">27</div>
+
+            </div>
+            <!-- Example Player -->
+            <div class="bingo-player">
+
+                <div class="bingo-player-icon">
+                    <img class="icon-base"
+                         src="images/DefaultProfilePicture.png"
+                         alt="Player Profile Picture">
+
+                    <img class="icon-border"
+                         src="images/ShopItems/Border_25_Christmas Wreath.png"
+                         alt="">
+                </div>
+
+                <div class="bingo-player-info">
+                    <div class="bingo-player-name">Username</div>
+                    <div class="bingo-player-title">Title</div>
+                </div>
+
+                <div class="bingo-player-color"></div>
+
+                <div class="bingo-player-score">27</div>
+
+            </div>
+            <!-- Example Player -->
+            <div class="bingo-player">
+
+                <div class="bingo-player-icon">
+                    <img class="icon-base"
+                         src="images/DefaultProfilePicture.png"
+                         alt="Player Profile Picture">
+
+                    <img class="icon-border"
+                         src="images/ShopItems/Border_25_Christmas Wreath.png"
+                         alt="">
+                </div>
+
+                <div class="bingo-player-info">
+                    <div class="bingo-player-name">Username</div>
+                    <div class="bingo-player-title">Title</div>
+                </div>
+
+                <div class="bingo-player-color"></div>
+
+                <div class="bingo-player-score">27</div>
+
+            </div>
+            <!-- Example Player -->
+            <div class="bingo-player">
+
+                <div class="bingo-player-icon">
+                    <img class="icon-base"
+                         src="images/DefaultProfilePicture.png"
+                         alt="Player Profile Picture">
+
+                    <img class="icon-border"
+                         src="images/ShopItems/Border_25_Christmas Wreath.png"
+                         alt="">
+                </div>
+
+                <div class="bingo-player-info">
+                    <div class="bingo-player-name">Username</div>
+                    <div class="bingo-player-title">Title</div>
+                </div>
+
+                <div class="bingo-player-color"></div>
+
+                <div class="bingo-player-score">27</div>
+
+            </div>
+            <!-- Example Player -->
+            <div class="bingo-player">
+
+                <div class="bingo-player-icon">
+                    <img class="icon-base"
+                         src="images/DefaultProfilePicture.png"
+                         alt="Player Profile Picture">
+
+                    <img class="icon-border"
+                         src="images/ShopItems/Border_25_Christmas Wreath.png"
+                         alt="">
+                </div>
+
+                <div class="bingo-player-info">
+                    <div class="bingo-player-name">Username</div>
+                    <div class="bingo-player-title">Title</div>
+                </div>
+
+                <div class="bingo-player-color"></div>
+
+                <div class="bingo-player-score">27</div>
+
+            </div>
+            <!-- Example Player -->
+            <div class="bingo-player">
+
+                <div class="bingo-player-icon">
+                    <img class="icon-base"
+                         src="images/DefaultProfilePicture.png"
+                         alt="Player Profile Picture">
+
+                    <img class="icon-border"
+                         src="images/ShopItems/Border_25_Christmas Wreath.png"
+                         alt="">
+                </div>
+
+                <div class="bingo-player-info">
+                    <div class="bingo-player-name">Username</div>
+                    <div class="bingo-player-title">Title</div>
+                </div>
+
+                <div class="bingo-player-color"></div>
+
+                <div class="bingo-player-score">27</div>
+
+            </div>
+
+        </div>
+
+        <a href="home.html" id="bingoHomeButton">
+            ← Back to Storm Cloud Home
+        </a>
+
+    </div>
+
+
+    <!-- Bingo Board Area -->
+    <div class="bingo-board-area">
+
+        <div id="bingoBoard" class="bingo-board">
+
+            <!-- Example 4x4 Board -->
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div><!--
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>
+            <div class="bingo-square">Challenge Example</div>-->
+
+        </div>
+
+    </div>
+
+</div>
+    <!--
+    <div id="navigationBar">
+        <a id="homeButton" href="home.html">
+            ← Back to Storm Cloud Home
+        </a>
+    </div>-->
+
+    <!--<script type="module" src="js/gamesBingo.js"></script> ADD THIS BACK (and remove the script tag below) WHEN PUSHING THIS TO GITHUB!!!!!!!!!!!!!!!!!!!-->
+    <script src="js/gamesBingo.js"></script>
+</body>
+</html>
