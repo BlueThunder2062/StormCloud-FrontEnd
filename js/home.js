@@ -284,10 +284,10 @@ gameChallengesImage.addEventListener("click", () => window.location.href = "game
 
 //makes it so the hover image is displayed when the mouse is hovered over
 gameChallengesImage.addEventListener("mouseenter", () => {
-    gameChallengesImage.src = "images/GameChallengesMouseOnUC.png";
+    gameChallengesImage.src = "images/GameChallengesMouseOn.png";
 });
 gameChallengesImage.addEventListener("mouseleave", () => {
-    gameChallengesImage.src = "images/GameChallengesMouseOffUC.png";
+    gameChallengesImage.src = "images/GameChallengesMouseOff.png";
 });
 
 //Takes user to guess the character
