@@ -59,6 +59,7 @@ startHeartbeat(backendString + "/ping");
 //addLongChallengeBtn.disabled = true;
 
 let currentGame = null;
+let currentChallengeType = null;
 
 let games;
 
@@ -159,6 +160,12 @@ function openChallengePopup(challengeType) {
         title.textContent = "Add Long Challenge";
     }
 
+    if(currentGame == null){
+
+        return;
+
+    }
+
     // Clear previous input
     input.value = "";
 
@@ -173,6 +180,8 @@ addShortChallengeBtn.addEventListener("click", () => {
 
     console.log("Short Button clicked!");
 
+    currentChallengeType = "quick";
+
     openChallengePopup("quick");
 
 });
@@ -180,6 +189,8 @@ addShortChallengeBtn.addEventListener("click", () => {
 addLongChallengeBtn.addEventListener("click", () => {
 
     console.log("Long Button clicked!");
+
+    currentChallengeType = "long";
 
     openChallengePopup("long");
 
