@@ -126,7 +126,7 @@ function displayChallenges(game) {
     longChallenges.innerHTML = "";
 
     // Add short challenges
-    game.shortChallenges.forEach(challenge => {
+    game.quickChallenges.forEach(challenge => {
         const challengeDiv = document.createElement("div");
 
         challengeDiv.className = "challengeRow";
