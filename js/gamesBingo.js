@@ -187,6 +187,7 @@ createGameBtn.addEventListener("click", async () => {
     allGames = gameData.games;
 
     displaySelectableUsers();
+    displaySelectableGames();
 
     console.log(allGames);
 
@@ -213,6 +214,8 @@ function displaySelectableUsers() {
         // Detect when the player is selected or unselected
         playerDiv.addEventListener("click", () => {
 
+            displaySelectableGames();
+
             playerDiv.classList.toggle("selected");
 
             if (playerDiv.classList.contains("selected")) {
@@ -224,6 +227,53 @@ function displaySelectableUsers() {
         });
 
         playersColumn.appendChild(playerDiv);
+
+    });
+
+}
+
+function displaySelectableGames() {
+
+    const gamesColumn = document.getElementById("gamesColumn");
+
+    // Clear existing games
+    gamesColumn.innerHTML = "";
+
+    // Get the IDs of all selected users
+    const selectedUsers = Array.from(
+        document.querySelectorAll("#playersColumn .selection-item.selected")
+    ).map(player => player.dataset.userId);
+
+    // Check each game
+    allGames.forEach(game => {
+
+        // Check whether every selected user owns this game
+        const allPlayersOwnGame = selectedUsers.every(userId =>
+            game.owners.some(ownerId => String(ownerId) === userId)
+        );
+
+        if (allPlayersOwnGame) {
+
+            const gameDiv = document.createElement("div");
+            gameDiv.classList.add("selection-item", "selected");
+            gameDiv.textContent = game.name;
+
+            // Detect when the game is selected or unselected
+            gameDiv.addEventListener("click", () => {
+
+                gameDiv.classList.toggle("selected");
+
+                if (gameDiv.classList.contains("selected")) {
+                    console.log("Selected game:", game.name);
+                } else {
+                    console.log("Unselected game:", game.name);
+                }
+
+            });
+
+            gamesColumn.appendChild(gameDiv);
+
+        }
 
     });
 
