@@ -214,9 +214,9 @@ function displaySelectableUsers() {
         // Detect when the player is selected or unselected
         playerDiv.addEventListener("click", () => {
 
-            displaySelectableGames();
-
             playerDiv.classList.toggle("selected");
+
+            displaySelectableGames();
 
             if (playerDiv.classList.contains("selected")) {
                 console.log("Selected:", user.username);
