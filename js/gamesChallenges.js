@@ -33,6 +33,10 @@ fetch(backendString + "/checkSession", {
 
         await getGames();
 
+        sortGames();
+
+        displayGames("");
+
     } else {
         
         window.location.href = "index.html";
@@ -69,6 +73,37 @@ async function getGames() {
     catch (error) {
         console.error("Error retrieving games:", error);
     }
+}
+
+// Sort games alphabetically by name
+function sortGames() {
+    games.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function displayGames(searchString) {
+    const gamesList = document.getElementById("gamesList");
+
+    // Clear the existing list
+    gamesList.innerHTML = "";
+
+    games.forEach(game => {
+        // Check if the game's name contains the search string
+        if (game.name.toLowerCase().includes(searchString.toLowerCase())) {
+            const gameDiv = document.createElement("div");
+
+            gameDiv.className = "gameItem";
+            gameDiv.textContent = game.name;
+
+            // Add click event
+            gameDiv.addEventListener("click", () => {
+                console.log("Clicked game:", game.name);
+
+                // Add whatever functionality you want here
+            });
+
+            gamesList.appendChild(gameDiv);
+        }
+    });
 }
 
 addShortChallengeBtn.addEventListener("click", () => {
