@@ -9,6 +9,8 @@ const selectFileScreen = document.getElementById("screen1");
 const createGameScreen = document.getElementById("screen2");
 const gameScreen = document.getElementById("screen3");
 
+let userId;
+
 fetch(backendString + "/checkSession", {
     method: "POST",
     credentials: "include"   // ← sends the real session cookie automatically
@@ -28,14 +30,14 @@ fetch(backendString + "/checkSession", {
 
     } else {
         
-        //window.location.href = "index.html";
+        window.location.href = "index.html";
 
     }
 })
 .catch(err => {
     
     console.log(err);
-    //window.location.href = "index.html";
+    window.location.href = "index.html";
 
 });
 
@@ -157,3 +159,23 @@ console.log("test");
     addBingoSquare("Challenge 9");
 
 }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+const createGameBtn = document.getElementById("addGameBtn");
+
+//this will contian the usernames and their ids
+let allUsers;
+
+createGameBtn.addEventListener("click", async () => {
+
+    selectFileScreen.classList.remove("screen");
+    selectFileScreen.classList.add("hidden");
+    createGameScreen.classList.remove("hidden");
+
+    const userResponse = await fetch(backendString + "/getAllUsers");
+    const userData = await userResponse.json();
+
+    allUsers = userData.users;
+
+});
