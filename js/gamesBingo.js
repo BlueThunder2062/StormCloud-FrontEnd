@@ -12,6 +12,7 @@ const gameScreen = document.getElementById("screen3");
 let userId;
 
 let currentBingoGameID;
+let currentBingoGamePlayers = [];
 
 fetch(backendString + "/checkSession", {
     method: "POST",
@@ -536,6 +537,118 @@ async function createBingoGame(boardSize, selectedChallenges, selectedUsers) {
         console.error("Error creating Bingo game:", error);
         showErrorPopup("Could not connect to the server.");
 
+    }
+
+}
+
+async function displayBingoGamePlayers(gameId) {
+
+    try {
+
+        // Retrieve the players from the server
+        const response = await fetch(backendString + "/getBingoGamePlayers/" + gameId);
+
+        if (!response.ok) {
+            console.error("Failed to retrieve Bingo game players.");
+            return;
+        }
+
+        const data = await response.json();
+
+        // Store the players for later use
+        currentBingoGamePlayers = data.players;
+
+        const playersList = document.getElementById("bingoPlayersList");
+
+        // Clear existing players
+        playersList.innerHTML = "";
+
+        // Create each player's sidebar entry
+        currentBingoGamePlayers.forEach(player => {
+
+            const playerDiv = document.createElement("div");
+            playerDiv.classList.add("bingo-player");
+
+            // Store the player's ID for later
+            playerDiv.dataset.userId = player._id;
+
+            // Profile picture container
+            const iconDiv = document.createElement("div");
+            iconDiv.classList.add("bingo-player-icon");
+
+            // Profile picture
+            const profilePic = document.createElement("img");
+            profilePic.classList.add("icon-base");
+            profilePic.src = player.profilePic || "images/DefaultProfilePicture.png";
+            profilePic.alt = "Player Profile Picture";
+
+            iconDiv.appendChild(profilePic);
+
+            // Optional profile border
+            if (player.currentBorder) {
+
+                const border = document.createElement("img");
+                border.classList.add("icon-border");
+                border.src = player.currentBorder;
+                border.alt = "";
+
+                iconDiv.appendChild(border);
+
+            }
+
+            // Player information
+            const infoDiv = document.createElement("div");
+            infoDiv.classList.add("bingo-player-info");
+
+            // Username
+            const nameDiv = document.createElement("div");
+            nameDiv.classList.add("bingo-player-name");
+            nameDiv.textContent = player.username;
+
+            // Optional title
+            //IF YOY WANT TO MAKE THE TITLES HAVE COLORS DO IT HERE/////////////////////////////////////////////////////////////////////////////////////
+            const titleDiv = document.createElement("div");
+            titleDiv.classList.add("bingo-player-title");
+            titleDiv.textContent = player.currentTitle || "";
+
+            infoDiv.appendChild(nameDiv);
+            infoDiv.appendChild(titleDiv);
+
+            // Player color
+            const colorDiv = document.createElement("div");
+            colorDiv.classList.add("bingo-player-color");
+            colorDiv.style.backgroundColor = player.color;
+
+            // Player score (blank for now)
+            const scoreDiv = document.createElement("div");
+            scoreDiv.classList.add("bingo-player-score");
+            scoreDiv.textContent = "";
+
+            // Assemble the player entry
+            playerDiv.appendChild(iconDiv);
+            playerDiv.appendChild(infoDiv);
+            playerDiv.appendChild(colorDiv);
+            playerDiv.appendChild(scoreDiv);
+
+            playersList.appendChild(playerDiv);
+
+        });
+
+    } catch (error) {
+
+        console.error("Error displaying Bingo game players:", error);
+
+    }
+
+}
+
+function updateBingoPlayerScore(playerId, score) {
+
+    const playerDiv = Array.from(document.querySelectorAll(".bingo-player"))
+        .find(div => div.dataset.userId === String(playerId));
+
+    if (playerDiv) {
+        playerDiv.querySelector(".bingo-player-score").textContent = score;
     }
 
 }
