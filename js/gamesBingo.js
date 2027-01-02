@@ -190,7 +190,6 @@ function showConfirmPopup(title, message, buttonText, onConfirm) {
     // Confirm button
     document.getElementById("confirmActionBtn").onclick = () => {
 
-        console.log("CONFIRM BUTTON CLICKED");
         document.getElementById("confirmPopup").classList.add("hidden");
 
         onConfirm();
@@ -680,33 +679,6 @@ function updateBingoPlayerScore(playerId, score) {
 
 }
 
-document.getElementById("deleteBingoGameBtn").addEventListener("click", async () => {
-
-    try {
-
-        const response = await fetch(backendString + "/deleteBingoGame/" + currentBingoGameID, {
-            method: "DELETE"
-        });
-
-        if (!response.ok) {
-            showErrorPopup("Failed to delete Bingo game.");
-            return;
-        }
-
-        console.log("Bingo game deleted successfully.");
-
-        // Return to the game selection screen
-        location.reload();
-
-    } catch (error) {
-
-        console.error("Error deleting Bingo game:", error);
-        showErrorPopup("Could not connect to the server.");
-
-    }
-
-});
-
 document.getElementById("deleteBingoGameBtn").addEventListener("click", () => {
 
     showConfirmPopup(
@@ -729,6 +701,7 @@ document.getElementById("deleteBingoGameBtn").addEventListener("click", () => {
                 console.log("Bingo game deleted successfully.");
 
                 // Return to game selection screen
+                location.reload();
 
             } catch (error) {
 
