@@ -416,8 +416,43 @@ document.getElementById("createBingoGameBtn").addEventListener("click", () => {
 
     }
 
-    console.log("Board Size:", boardSize);
-    console.log("Selected Challenges:", selectedChallenges);
-    console.log("Selected User IDs:", selectedUsers);
+    createBingoGame(boardSize, selectedChallenges, selectedUsers);
+
+    // Success
+    location.reload();
 
 });
+
+async function createBingoGame(boardSize, selectedChallenges, selectedUsers) {
+
+    try {
+
+        const response = await fetch(backendString + "/createBingoGame", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                boardSize: boardSize,
+                challenges: selectedChallenges,
+                users: selectedUsers
+            })
+        });
+
+        if (!response.ok) {
+            showErrorPopup("Failed to create Bingo game.");
+            return;
+        }
+
+        const data = await response.json();
+
+        console.log("Bingo game created:", data);
+
+    } catch (error) {
+
+        console.error("Error creating Bingo game:", error);
+        showErrorPopup("Could not connect to the server.");
+
+    }
+
+}
