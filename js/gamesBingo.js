@@ -317,7 +317,21 @@ function displaySelectableChallenges() {
 
                 const challengeDiv = document.createElement("div");
                 challengeDiv.classList.add("selection-item", "selected");
-                challengeDiv.textContent = game.name + "| " + challenge;
+
+                // Detect when a challenge is selected or unselected
+                challengeDiv.addEventListener("click", () => {
+
+                    challengeDiv.classList.toggle("selected");
+
+                    if (challengeDiv.classList.contains("selected")) {
+                        console.log("Selected challenge:", challengeDiv.textContent);
+                    } else {
+                        console.log("Unselected challenge:", challengeDiv.textContent);
+                    }
+
+                });
+
+                challengeDiv.textContent = game.name + " | " + challenge;
 
                 challengesColumn.appendChild(challengeDiv);
 
@@ -330,7 +344,21 @@ function displaySelectableChallenges() {
 
                 const challengeDiv = document.createElement("div");
                 challengeDiv.classList.add("selection-item", "selected");
-                challengeDiv.textContent = game.name + "| " + challenge;
+                
+                // Detect when a challenge is selected or unselected
+                challengeDiv.addEventListener("click", () => {
+
+                    challengeDiv.classList.toggle("selected");
+
+                    if (challengeDiv.classList.contains("selected")) {
+                        console.log("Selected challenge:", challengeDiv.textContent);
+                    } else {
+                        console.log("Unselected challenge:", challengeDiv.textContent);
+                    }
+
+                });
+
+                challengeDiv.textContent = game.name + " | " + challenge;
 
                 challengesColumn.appendChild(challengeDiv);
 
