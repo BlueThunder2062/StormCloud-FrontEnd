@@ -419,7 +419,7 @@ document.getElementById("createBingoGameBtn").addEventListener("click", () => {
     createBingoGame(boardSize, selectedChallenges, selectedUsers);
 
     // Success
-    location.reload();
+    //location.reload();
 
 });
 
