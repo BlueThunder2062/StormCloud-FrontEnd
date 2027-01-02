@@ -11,6 +11,8 @@ const gameScreen = document.getElementById("screen3");
 
 let userId;
 
+let currentBingoGameID;
+
 fetch(backendString + "/checkSession", {
     method: "POST",
     credentials: "include"   // ← sends the real session cookie automatically
@@ -261,6 +263,13 @@ async function displayBingoGames() {
                 console.log("Selected Bingo game:", game._id);
 
                 // Later, load the selected Bingo game here
+                currentBingoGameID = game._id;
+
+                selectFileScreen.classList.remove("screen");
+                selectFileScreen.classList.add("hidden");
+                gameScreen.classList.remove("hidden");
+
+                document.getElementById("navigationBar").remove();
 
             });
 
