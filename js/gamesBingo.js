@@ -654,3 +654,30 @@ function updateBingoPlayerScore(playerId, score) {
     }
 
 }
+
+document.getElementById("deleteBingoGameBtn").addEventListener("click", async () => {
+
+    try {
+
+        const response = await fetch(backendString + "/deleteBingoGame/" + currentBingoGameID, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) {
+            showErrorPopup("Failed to delete Bingo game.");
+            return;
+        }
+
+        console.log("Bingo game deleted successfully.");
+
+        // Return to the game selection screen
+        location.reload();
+
+    } catch (error) {
+
+        console.error("Error deleting Bingo game:", error);
+        showErrorPopup("Could not connect to the server.");
+
+    }
+
+});
