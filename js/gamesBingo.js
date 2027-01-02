@@ -202,6 +202,78 @@ createGameBtn.addEventListener("click", async () => {
 
 });
 
+async function displayBingoGames() {
+
+    try {
+
+        // Retrieve all Bingo games
+        const gamesResponse = await fetch(backendString + "/getAllBingoGames");
+        const gamesData = await gamesResponse.json();
+
+        // Retrieve all users
+        const usersResponse = await fetch(backendString + "/getAllUsers");
+        const usersData = await usersResponse.json();
+
+        const bingoGames = gamesData.games;
+        const users = usersData.users;
+
+        const characterGrid = document.getElementById("characterGrid");
+
+        // Remove existing game cards without removing the Create Game card
+        characterGrid.querySelectorAll(".game-card").forEach(card => card.remove());
+
+        // Create a card for each Bingo game
+        bingoGames.forEach(game => {
+
+            const gameCard = document.createElement("div");
+            gameCard.classList.add("game-card");
+
+            // Store the game's ID
+            gameCard.dataset.gameId = game._id;
+
+            // Display board size
+            const gameValue = document.createElement("div");
+            gameValue.classList.add("game-value");
+            gameValue.textContent = game.boardSize + " x " + game.boardSize;
+
+            // Convert player IDs to usernames
+            const playerNames = game.users.map(userId => {
+
+                const user = users.find(user => String(user._id) === String(userId));
+
+                return user ? user.username : "Unknown Player";
+
+            });
+
+            // Display player names
+            const playersText = document.createElement("p");
+            playersText.textContent = playerNames.join(" | ");
+
+            // Add elements to the card
+            gameCard.appendChild(gameValue);
+            gameCard.appendChild(playersText);
+
+            // Detect when a game is clicked
+            gameCard.addEventListener("click", () => {
+
+                console.log("Selected Bingo game:", game._id);
+
+                // Later, load the selected Bingo game here
+
+            });
+
+            characterGrid.appendChild(gameCard);
+
+        });
+
+    } catch (error) {
+
+        console.error("Error displaying Bingo games:", error);
+
+    }
+
+}
+
 function sortGamesAlphabetically() {
     allGames.sort((a, b) => a.name.localeCompare(b.name));
 }
