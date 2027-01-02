@@ -762,3 +762,57 @@ body {
 .bingo-board-area::-webkit-scrollbar-corner {
     background-color: #000000;
 }
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-overlay.hidden {
+    display: none;
+}
+
+.popup-box {
+    background: #06115c;
+    border: 2px solid #ffcc00;
+    border-radius: 8px;
+    padding: 25px 35px;
+    text-align: center;
+    max-width: 400px;
+    width: 85%;
+    box-sizing: border-box;
+    color: #ffcc00;
+}
+
+.popup-box h2 {
+    margin-top: 0;
+    color: #ffcc00;
+}
+
+.popup-box p {
+    margin: 15px 0 25px;
+    font-size: 1rem;
+}
+
+.popup-box button {
+    background: #000a3d;
+    color: #ffcc00;
+    border: 1px solid #ffcc00;
+    border-radius: 6px;
+    padding: 8px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.popup-box button:hover {
+    background: #0925a0;
+}

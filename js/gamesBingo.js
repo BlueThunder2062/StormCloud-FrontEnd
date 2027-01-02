@@ -160,6 +160,15 @@ console.log("test");
 
 }
 
+function showErrorPopup(message) {
+    document.getElementById("errorPopupMessage").textContent = message;
+    document.getElementById("errorPopup").classList.remove("hidden");
+}
+
+document.getElementById("closeErrorPopup").addEventListener("click", () => {
+    document.getElementById("errorPopup").classList.add("hidden");
+});
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 const createGameBtn = document.getElementById("addGameBtn");
@@ -372,3 +381,43 @@ function displaySelectableChallenges() {
 document.getElementById("shortChallenges").addEventListener("change", displaySelectableChallenges);
 
 document.getElementById("longChallenges").addEventListener("change", displaySelectableChallenges);
+
+document.getElementById("createBingoGameBtn").addEventListener("click", () => {
+
+    // Get the board size as a number
+    const boardSize = Number(document.getElementById("boardSize").value);
+
+    if (!Number.isInteger(boardSize) || boardSize < 1) {
+        showErrorPopup("Board size must be a positive whole number.");
+        return;
+    }
+
+    // Get the text of all selected challenges
+    const selectedChallenges = Array.from(
+        document.querySelectorAll("#challengesColumn .selection-item.selected")
+    ).map(challenge => challenge.textContent);
+
+    if(selectedChallenges.length < (boardSize * boardSize)){
+
+        showErrorPopup("Not enough challenges selected for given board size.");
+        return;
+
+    }
+
+    // Get the IDs of all selected users
+    const selectedUsers = Array.from(
+        document.querySelectorAll("#playersColumn .selection-item.selected")
+    ).map(player => player.dataset.userId);
+
+    if(selectedUsers.length < 1){
+
+        showErrorPopup("You must select at least one player.");
+        return;
+
+    }
+
+    console.log("Board Size:", boardSize);
+    console.log("Selected Challenges:", selectedChallenges);
+    console.log("Selected User IDs:", selectedUsers);
+
+});
