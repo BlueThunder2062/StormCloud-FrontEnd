@@ -190,6 +190,7 @@ function showConfirmPopup(title, message, buttonText, onConfirm) {
     // Confirm button
     document.getElementById("confirmActionBtn").onclick = () => {
 
+        console.log("CONFIRM BUTTON CLICKED");
         document.getElementById("confirmPopup").classList.add("hidden");
 
         onConfirm();
