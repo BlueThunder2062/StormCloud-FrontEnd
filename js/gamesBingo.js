@@ -28,6 +28,8 @@ fetch(backendString + "/checkSession", {
 
         userId = data.userId;
 
+        displayBingoGames();
+
     } else {
         
         window.location.href = "index.html";
