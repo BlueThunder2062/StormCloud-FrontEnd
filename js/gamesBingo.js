@@ -591,7 +591,7 @@ async function displayBingoGamePlayers(gameId) {
 
                 const border = document.createElement("img");
                 border.classList.add("icon-border");
-                border.src = player.currentBorder;
+                border.src = "images/ShopItems/" + player.currentBorder;
                 border.alt = "";
 
                 iconDiv.appendChild(border);
