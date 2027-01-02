@@ -714,3 +714,131 @@ document.getElementById("deleteBingoGameBtn").addEventListener("click", () => {
     );
 
 });
+
+function findWinner(boardArray, size){
+
+    //01 23                 03      2
+    //012 345 678           048     3
+    //0123 4567 8901 2345   0505    4
+
+    //01 23                 12      2
+    //012 345 678           246     3
+    //0123 4567 8901 2345   3692    4
+
+    let currentPlayerID;
+
+    let foundWinner = true;
+    //top left to bottom right
+    for(let i = 0; i < size; i++){
+
+        if(i == 0){
+
+            currentPlayerID = boardArray[0];
+
+        }
+
+        if(currentPlayerID == null || currentPlayerID != boardArray[i * (size + 1)]){
+
+            foundWinner = false;
+            break;
+
+        }
+
+    }
+
+    if(foundWinner){
+
+        return [currentPlayerID];
+
+    }
+
+    foundWinner = true;
+    //top right to bottom left
+    for(let i = 0; i < size; i++){
+
+        if(i == 0){
+
+            currentPlayerID = boardArray[size - 1];
+
+        }
+
+        if(currentPlayerID == null || currentPlayerID != boardArray[(size - 1) + i * (size - 1)]){
+
+            foundWinner = false;
+            break;
+
+        }
+
+    }
+
+    if(foundWinner){
+
+        return [currentPlayerID];
+
+    }
+
+    //left to right all rows
+    for(let i = 0; i < size; i++){
+        
+        foundWinner = true;
+
+        for(let j = 0; j < size; j++){
+
+            let cur = (i * size) + j;
+
+            if(j == 0){
+
+                currentPlayerID = boardArray[cur];
+
+            }
+
+            if(currentPlayerID == null || currentPlayerID != boardArray[cur]){
+
+                foundWinner = false;
+                break;
+
+            }
+
+        }
+
+    }
+
+    if(foundWinner){
+
+        return [currentPlayerID];
+
+    }
+
+    //top to bottom all columns
+    for(let i = 0; i < size; i++){
+
+        foundWinner = true;
+
+        for(let j = 0; j < size; j++){
+
+            let cur = (j * size) + i;
+
+            if(j == 0){
+
+                currentPlayerID = boardArray[cur];
+
+            }
+
+            if(currentPlayerID == null || currentPlayerID != boardArray[cur]){
+
+                foundWinner = false;
+                break;
+
+            }
+
+        }
+
+    }
+
+    if(foundWinner){
+
+        return [currentPlayerID];
+
+    }
+
+}
