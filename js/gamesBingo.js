@@ -382,7 +382,7 @@ document.getElementById("shortChallenges").addEventListener("change", displaySel
 
 document.getElementById("longChallenges").addEventListener("change", displaySelectableChallenges);
 
-document.getElementById("createBingoGameBtn").addEventListener("click", () => {
+document.getElementById("createBingoGameBtn").addEventListener("click", async () => {
 
     // Get the board size as a number
     const boardSize = Number(document.getElementById("boardSize").value);
@@ -416,10 +416,10 @@ document.getElementById("createBingoGameBtn").addEventListener("click", () => {
 
     }
 
-    createBingoGame(boardSize, selectedChallenges, selectedUsers);
+    await createBingoGame(boardSize, selectedChallenges, selectedUsers);
 
     // Success
-    //location.reload();
+    location.reload();
 
 });
 
