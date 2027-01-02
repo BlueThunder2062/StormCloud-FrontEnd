@@ -272,6 +272,8 @@ async function displayBingoGames() {
 
                 document.getElementById("navigationBar").remove();
 
+                displayBingoGamePlayers(currentBingoGameID);
+
             });
 
             characterGrid.appendChild(gameCard);
@@ -585,7 +587,7 @@ async function displayBingoGamePlayers(gameId) {
             iconDiv.appendChild(profilePic);
 
             // Optional profile border
-            if (player.currentBorder) {
+            if (player.currentBorder && player.currentBorder != "null") {
 
                 const border = document.createElement("img");
                 border.classList.add("icon-border");
