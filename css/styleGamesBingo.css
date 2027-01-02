@@ -816,3 +816,20 @@ body {
 .popup-box button:hover {
     background: #0925a0;
 }
+
+.popup-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#confirmDeleteBtn {
+    background: #8b0000;
+    color: white;
+    border: 1px solid #ffcc00;
+}
+
+#confirmDeleteBtn:hover {
+    background: #b30000;
+}

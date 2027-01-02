@@ -174,6 +174,30 @@ document.getElementById("closeErrorPopup").addEventListener("click", () => {
     document.getElementById("errorPopup").classList.add("hidden");
 });
 
+function showConfirmPopup(title, message, buttonText, onConfirm) {
+
+    document.getElementById("confirmPopupTitle").textContent = title;
+    document.getElementById("confirmPopupMessage").textContent = message;
+    document.getElementById("confirmActionBtn").textContent = buttonText;
+
+    document.getElementById("confirmPopup").classList.remove("hidden");
+
+    // Cancel button
+    document.getElementById("cancelConfirmBtn").onclick = () => {
+        document.getElementById("confirmPopup").classList.add("hidden");
+    };
+
+    // Confirm button
+    document.getElementById("confirmActionBtn").onclick = () => {
+
+        document.getElementById("confirmPopup").classList.add("hidden");
+
+        onConfirm();
+
+    };
+
+}
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 const createGameBtn = document.getElementById("addGameBtn");
@@ -679,5 +703,40 @@ document.getElementById("deleteBingoGameBtn").addEventListener("click", async ()
         showErrorPopup("Could not connect to the server.");
 
     }
+
+});
+
+document.getElementById("deleteBingoGameBtn").addEventListener("click", () => {
+
+    showConfirmPopup(
+        "Delete Bingo Game?",
+        "Are you sure you want to delete this game? This cannot be undone.",
+        "Delete Game",
+        async () => {
+
+            try {
+
+                const response = await fetch(backendString + "/deleteBingoGame/" + currentBingoGameID, {
+                    method: "DELETE"
+                });
+
+                if (!response.ok) {
+                    showErrorPopup("Failed to delete Bingo game.");
+                    return;
+                }
+
+                console.log("Bingo game deleted successfully.");
+
+                // Return to game selection screen
+
+            } catch (error) {
+
+                console.error("Error deleting Bingo game:", error);
+                showErrorPopup("Could not connect to the server.");
+
+            }
+
+        }
+    );
 
 });
