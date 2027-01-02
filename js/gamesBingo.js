@@ -186,10 +186,16 @@ createGameBtn.addEventListener("click", async () => {
 
     allGames = gameData.games;
 
+    sortGamesAlphabetically();
+
     displaySelectableUsers();
     displaySelectableGames();
 
 });
+
+function sortGamesAlphabetically() {
+    allGames.sort((a, b) => a.name.localeCompare(b.name));
+}
 
 function displaySelectableUsers() {
 
@@ -261,6 +267,8 @@ function displaySelectableGames() {
 
                 gameDiv.classList.toggle("selected");
 
+                displaySelectableChallenges();
+
                 if (gameDiv.classList.contains("selected")) {
                     console.log("Selected game:", game.name);
                 } else {
@@ -275,4 +283,64 @@ function displaySelectableGames() {
 
     });
 
+    displaySelectableChallenges();
+
 }
+
+function displaySelectableChallenges() {
+
+    const challengesColumn = document.getElementById("challengesColumn");
+
+    // Clear existing challenges
+    challengesColumn.innerHTML = "";
+
+    // Check which challenge types are enabled
+    const shortChecked = document.getElementById("shortChallenges").checked;
+    const longChecked = document.getElementById("longChallenges").checked;
+
+    // Get the names of all selected games
+    const selectedGames = Array.from(
+        document.querySelectorAll("#gamesColumn .selection-item.selected")
+    ).map(game => game.textContent);
+
+    // Go through each game
+    allGames.forEach(game => {
+
+        // Skip games that aren't selected
+        if (!selectedGames.includes(game.name)) {
+            return;
+        }
+
+        // Display short challenges if enabled
+        if (shortChecked) {
+            game.quickChallenges.forEach(challenge => {
+
+                const challengeDiv = document.createElement("div");
+                challengeDiv.classList.add("selection-item", "selected");
+                challengeDiv.textContent = game.name + "| " + challenge;
+
+                challengesColumn.appendChild(challengeDiv);
+
+            });
+        }
+
+        // Display long challenges if enabled
+        if (longChecked) {
+            game.longChallenges.forEach(challenge => {
+
+                const challengeDiv = document.createElement("div");
+                challengeDiv.classList.add("selection-item", "selected");
+                challengeDiv.textContent = game.name + "| " + challenge;
+
+                challengesColumn.appendChild(challengeDiv);
+
+            });
+        }
+
+    });
+
+}
+
+document.getElementById("shortChallenges").addEventListener("change", displaySelectableChallenges);
+
+document.getElementById("longChallenges").addEventListener("change", displaySelectableChallenges);
